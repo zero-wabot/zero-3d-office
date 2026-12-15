@@ -1,0 +1,2271 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080d18">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>ZERO — المقر الافتراضي</title>
+<style>
+html, body { margin: 0; padding: 0; background: #080d18; color: #eef3ff; }
+body { font-family: -apple-system, BlinkMacSystemFont, "SF Arabic", "Segoe UI", "Noto Kufi Arabic", Tahoma, sans-serif; -webkit-text-size-adjust: 100%; overscroll-behavior-y: none; }
+#root { max-width: 1060px; margin: 0 auto; min-height: 100vh; min-height: 100dvh; }
+#root.zx-app { min-height: 100vh; min-height: 100dvh; border-radius: 0; }
+@media (min-width: 760px) { #root.zx-app { border-radius: 18px; margin-top: 14px; margin-bottom: 14px; } }
+/* ZERO virtual office — app styles. All classes prefixed zx- so they cannot match the kit. */
+
+.zx-app {
+  --zx-bg: #080d18;
+  --zx-panel: #101a2c;
+  --zx-panel2: #16233a;
+  --zx-line: rgba(255, 255, 255, 0.09);
+  --zx-line2: rgba(255, 255, 255, 0.16);
+  --zx-ink: #eef3ff;
+  --zx-ink2: #9db0ce;
+  --zx-ink3: #6b7f9e;
+  --zx-accent: #35e39b;
+  --zx-accent2: #7c6cff;
+  --zx-warn: #ffb020;
+  --zx-danger: #ff5c6c;
+  --zx-ok: #35e39b;
+  background: var(--zx-bg);
+  color: var(--zx-ink);
+  border-radius: 18px;
+  padding: 14px 14px 28px;
+  font-family: var(--zx-font, inherit);
+  font-size: 15px;
+  line-height: 1.55;
+  direction: rtl;
+  text-align: right;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+.zx-app * { box-sizing: border-box; }
+.zx-app button { font: inherit; color: inherit; cursor: pointer; }
+
+/* ---------- top bar ---------- */
+.zx-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.zx-brand { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.zx-brand b { font-size: 22px; letter-spacing: 0.14em; font-weight: 800; }
+.zx-brand b i { font-style: normal; color: var(--zx-accent); }
+.zx-brand span { color: var(--zx-ink3); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.zx-top-right { margin-inline-start: auto; display: flex; align-items: center; gap: 6px; }
+.zx-pill {
+  border: 1px solid var(--zx-line2); background: var(--zx-panel);
+  color: var(--zx-ink2); border-radius: 999px; padding: 5px 10px; font-size: 12px; white-space: nowrap;
+}
+.zx-pill.is-on { color: #08120c; background: var(--zx-accent); border-color: var(--zx-accent); font-weight: 700; }
+.zx-pill.is-warn { color: var(--zx-warn); border-color: rgba(255, 176, 32, 0.45); }
+.zx-save { font-size: 11px; color: var(--zx-ink3); margin-top: 2px; }
+.zx-save.is-bad { color: var(--zx-warn); }
+
+/* ---------- tabs ---------- */
+.zx-tabs {
+  display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 8px; margin: 0 -2px 12px;
+  scrollbar-width: none; border-bottom: 1px solid var(--zx-line);
+}
+.zx-tabs::-webkit-scrollbar { display: none; }
+.zx-tab {
+  flex: 0 0 auto; border: 1px solid transparent; background: transparent; color: var(--zx-ink2);
+  padding: 8px 12px; border-radius: 999px; font-size: 14px; white-space: nowrap;
+}
+.zx-tab.is-on { background: var(--zx-panel2); border-color: var(--zx-line2); color: var(--zx-ink); font-weight: 700; }
+.zx-tab .zx-count { font-size: 11px; color: var(--zx-ink3); margin-inline-start: 4px; }
+
+/* ---------- generic ---------- */
+.zx-view { display: block; }
+.zx-h2 { font-size: 17px; font-weight: 800; margin: 4px 0 10px; display: flex; align-items: center; gap: 8px; }
+.zx-h2 .zx-sub { font-size: 12px; font-weight: 400; color: var(--zx-ink3); }
+.zx-card {
+  background: var(--zx-panel); border: 1px solid var(--zx-line); border-radius: 14px;
+  padding: 12px; margin-bottom: 10px;
+}
+.zx-row { display: flex; align-items: center; gap: 10px; }
+.zx-row + .zx-row { margin-top: 8px; }
+.zx-grow { flex: 1 1 auto; min-width: 0; }
+.zx-muted { color: var(--zx-ink2); font-size: 13px; }
+.zx-dim { color: var(--zx-ink3); font-size: 12px; }
+.zx-strong { font-weight: 700; }
+.zx-ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zx-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border: 1px solid var(--zx-line2); background: var(--zx-panel2); color: var(--zx-ink);
+  border-radius: 11px; padding: 10px 14px; font-size: 14px; font-weight: 600; min-height: 42px;
+}
+.zx-btn:active { transform: scale(0.985); }
+.zx-btn.is-primary { background: var(--zx-accent); border-color: var(--zx-accent); color: #06120c; }
+.zx-btn.is-ghost { background: transparent; }
+.zx-btn.is-danger { color: var(--zx-danger); border-color: rgba(255, 92, 108, 0.4); background: transparent; }
+.zx-btn[disabled] { opacity: 0.45; cursor: not-allowed; }
+.zx-btn.is-sm { min-height: 34px; padding: 6px 10px; font-size: 12.5px; border-radius: 9px; }
+.zx-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.zx-badge {
+  display: inline-flex; align-items: center; gap: 4px; font-size: 11px; padding: 2px 7px;
+  border-radius: 999px; border: 1px solid var(--zx-line2); color: var(--zx-ink2); white-space: nowrap;
+}
+.zx-badge.is-demo { color: var(--zx-warn); border-color: rgba(255, 176, 32, 0.4); }
+.zx-badge.is-real { color: var(--zx-accent); border-color: rgba(53, 227, 155, 0.4); }
+.zx-badge.is-ai { color: var(--zx-accent2); border-color: rgba(124, 108, 255, 0.45); }
+.zx-badge.is-late { color: var(--zx-danger); border-color: rgba(255, 92, 108, 0.45); }
+.zx-badge.is-today { color: var(--zx-warn); border-color: rgba(255, 176, 32, 0.45); }
+.zx-empty { border: 1px dashed var(--zx-line2); border-radius: 12px; padding: 18px 12px; text-align: center; color: var(--zx-ink3); font-size: 13px; }
+
+/* ---------- avatars ---------- */
+.zx-av {
+  --s: 36px; width: var(--s); height: var(--s); border-radius: 50%; flex: 0 0 auto;
+  display: grid; place-items: center; font-weight: 800; font-size: calc(var(--s) * 0.36);
+  color: #06120c; background: var(--zx-accent); border: 2px solid rgba(0, 0, 0, 0.25);
+}
+.zx-av.is-lg { --s: 56px; }
+.zx-av.is-sm { --s: 26px; font-size: 11px; }
+.zx-av.is-ring { box-shadow: 0 0 0 3px rgba(53, 227, 155, 0.25); }
+
+/* ---------- 3D office ---------- */
+.zx-stage { position: relative; border-radius: 14px; overflow: hidden; background: #060a14; border: 1px solid var(--zx-line); }
+.zx-stage canvas { display: block; width: 100%; height: auto; touch-action: none; }
+.zx-stage-hint {
+  position: absolute; inset-inline-start: 10px; bottom: 8px; font-size: 11px; color: var(--zx-ink3);
+  background: rgba(6, 10, 20, 0.6); border-radius: 8px; padding: 3px 8px; pointer-events: none;
+}
+.zx-stage-tools { position: absolute; inset-inline-end: 8px; top: 8px; display: flex; flex-direction: column; gap: 6px; }
+.zx-stage-tools button {
+  width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--zx-line2);
+  background: rgba(16, 26, 44, 0.85); color: var(--zx-ink); font-size: 15px; display: grid; place-items: center;
+}
+.zx-map { display: flex; gap: 8px; overflow-x: auto; padding: 10px 0 2px; scrollbar-width: none; }
+.zx-map::-webkit-scrollbar { display: none; }
+.zx-map-item {
+  flex: 0 0 auto; border: 1px solid var(--zx-line2); background: var(--zx-panel); border-radius: 12px;
+  padding: 8px 10px; display: flex; align-items: center; gap: 8px; min-height: 46px;
+}
+.zx-dot { width: 10px; height: 10px; border-radius: 50%; flex: 0 0 auto; }
+
+/* ---------- board ---------- */
+.zx-board { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.zx-col {
+  flex: 0 0 84%; max-width: 320px; scroll-snap-align: start; background: var(--zx-panel);
+  border: 1px solid var(--zx-line); border-radius: 14px; padding: 10px; min-height: 120px;
+}
+.zx-col-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.zx-col-head b { font-size: 13.5px; }
+.zx-col-head .zx-count { font-size: 11px; color: var(--zx-ink3); background: var(--zx-panel2); border-radius: 999px; padding: 1px 7px; }
+.zx-task {
+  display: block; width: 100%; text-align: right; border: 1px solid var(--zx-line); background: var(--zx-panel2);
+  border-radius: 12px; padding: 10px; margin-bottom: 8px; color: var(--zx-ink);
+}
+.zx-task.is-late { border-color: rgba(255, 92, 108, 0.45); }
+.zx-task-top { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+.zx-task-title { font-weight: 700; font-size: 14px; line-height: 1.35; }
+.zx-task-meta { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 11.5px; color: var(--zx-ink2); flex-wrap: wrap; }
+.zx-statuses { display: flex; gap: 4px; margin-top: 9px; }
+.zx-statuses button {
+  flex: 1 1 0; border: 1px solid var(--zx-line2); background: transparent; color: var(--zx-ink3);
+  border-radius: 8px; font-size: 10.5px; padding: 5px 2px; min-height: 30px;
+}
+.zx-statuses button.is-on { background: var(--zx-accent); border-color: var(--zx-accent); color: #06120c; font-weight: 800; }
+.zx-statuses button.is-on.is-review { background: var(--zx-accent2); border-color: var(--zx-accent2); color: #fff; }
+
+/* ---------- forms ---------- */
+.zx-field { margin-bottom: 12px; }
+.zx-field > label { display: block; font-size: 12px; color: var(--zx-ink2); margin-bottom: 5px; }
+.zx-input, .zx-select, .zx-textarea {
+  width: 100%; background: var(--zx-panel2); border: 1px solid var(--zx-line2); color: var(--zx-ink);
+  border-radius: 10px; padding: 10px; font: inherit; font-size: 15px; min-height: 44px;
+}
+.zx-textarea { min-height: 74px; resize: vertical; }
+.zx-input:focus, .zx-select:focus, .zx-textarea:focus { outline: 2px solid rgba(53, 227, 155, 0.5); outline-offset: 1px; }
+.zx-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.zx-chip {
+  border: 1px solid var(--zx-line2); background: transparent; color: var(--zx-ink2);
+  border-radius: 999px; padding: 7px 11px; font-size: 13px; min-height: 38px;
+}
+.zx-chip.is-on { background: rgba(53, 227, 155, 0.16); border-color: var(--zx-accent); color: var(--zx-ink); font-weight: 700; }
+.zx-switch { display: flex; align-items: center; gap: 10px; justify-content: space-between; padding: 10px 0; }
+.zx-switch + .zx-switch { border-top: 1px solid var(--zx-line); }
+
+/* ---------- list rows ---------- */
+.zx-list { border: 1px solid var(--zx-line); border-radius: 14px; overflow: hidden; background: var(--zx-panel); }
+.zx-item {
+  display: flex; align-items: center; gap: 10px; width: 100%; text-align: right; padding: 11px 12px;
+  background: transparent; border: 0; border-bottom: 1px solid var(--zx-line); color: var(--zx-ink); min-height: 54px;
+}
+.zx-item:last-child { border-bottom: 0; }
+.zx-item .zx-chev { color: var(--zx-ink3); font-size: 16px; margin-inline-start: auto; }
+.zx-item.is-static { cursor: default; }
+.zx-item[disabled] { opacity: 0.5; }
+
+/* ---------- timeline ---------- */
+.zx-log { list-style: none; margin: 0; padding: 0; }
+.zx-log li { position: relative; padding-inline-start: 16px; padding-bottom: 10px; font-size: 13px; color: var(--zx-ink2); }
+.zx-log li::before {
+  content: ''; position: absolute; inset-inline-start: 3px; top: 7px; width: 6px; height: 6px;
+  border-radius: 50%; background: var(--zx-accent2);
+}
+.zx-log li:not(:last-child)::after {
+  content: ''; position: absolute; inset-inline-start: 5.5px; top: 15px; bottom: 0; width: 1px; background: var(--zx-line2);
+}
+.zx-log time { display: block; font-size: 11px; color: var(--zx-ink3); }
+
+/* ---------- handoff ---------- */
+.zx-handoff { border: 1px solid rgba(124, 108, 255, 0.4); background: rgba(124, 108, 255, 0.08); border-radius: 12px; padding: 10px; margin-bottom: 8px; }
+.zx-handoff .zx-dim { color: #b9b0ff; }
+
+/* ---------- banner ---------- */
+.zx-banner {
+  border: 1px solid rgba(255, 176, 32, 0.4); background: rgba(255, 176, 32, 0.09);
+  color: #ffd48a; border-radius: 12px; padding: 9px 11px; font-size: 12.5px; margin-bottom: 10px;
+}
+.zx-banner.is-ok { border-color: rgba(53, 227, 155, 0.4); background: rgba(53, 227, 155, 0.08); color: #9df0c8; }
+
+/* ---------- link box ---------- */
+.zx-linkbox {
+  width: 100%; background: var(--zx-panel2); border: 1px solid var(--zx-line2); color: var(--zx-ink2);
+  border-radius: 10px; padding: 9px; font-family: ui-monospace, monospace; font-size: 11px; direction: ltr;
+  text-align: left; word-break: break-all; min-height: 64px;
+}
+
+/* ---------- footer ---------- */
+.zx-foot { margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--zx-line); color: var(--zx-ink3); font-size: 11.5px; }
+
+@media (max-width: 420px) {
+  .zx-app { padding: 10px 10px 24px; border-radius: 0; font-size: 14.5px; }
+  .zx-brand b { font-size: 19px; }
+  .zx-col { flex-basis: 88%; }
+  .zx-statuses button { font-size: 10px; }
+}
+
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="module">
+'use strict';
+
+/* ==========================================================================
+   ZERO virtual office — core: helpers, storage, seed data, state
+   ========================================================================== */
+
+var ZX_KEY = 'zero-office.v1';
+var ZX_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+var ZX_DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+var ZX_STATUS = {
+  new: { label: 'جديدة', color: '#4bb4ff' },
+  doing: { label: 'قيد التنفيذ', color: '#ffb020' },
+  review: { label: 'بانتظار المراجعة', color: '#7c6cff' },
+  done: { label: 'مكتملة', color: '#35e39b' }
+};
+var ZX_STATUS_ORDER = ['new', 'doing', 'review', 'done'];
+
+/* ---------- tiny DOM helper ---------- */
+function h(tag, props) {
+  var e = document.createElement(tag);
+  if (props) {
+    for (var k in props) {
+      if (!Object.prototype.hasOwnProperty.call(props, k)) continue;
+      var v = props[k];
+      if (v === null || v === undefined || v === false) continue;
+      if (k === 'class') e.className = v;
+      else if (k === 'text') e.textContent = v;
+      else if (k === 'style' && typeof v === 'object') { for (var s in v) e.style[s] = v[s]; }
+      else if (k === 'dataset') { for (var d in v) e.dataset[d] = v[d]; }
+      else if (k.slice(0, 2) === 'on' && typeof v === 'function') e.addEventListener(k.slice(2).toLowerCase(), v);
+      else e.setAttribute(k, v === true ? '' : String(v));
+    }
+  }
+  for (var i = 2; i < arguments.length; i++) {
+    var kid = arguments[i];
+    if (kid === null || kid === undefined || kid === false) continue;
+    if (Array.isArray(kid)) { kid.forEach(function (kk) { if (kk !== null && kk !== undefined && kk !== false) e.appendChild(typeof kk === 'string' || typeof kk === 'number' ? document.createTextNode(String(kk)) : kk); }); }
+    else e.appendChild(typeof kid === 'string' || typeof kid === 'number' ? document.createTextNode(String(kid)) : kid);
+  }
+  return e;
+}
+function cls() { return Array.prototype.slice.call(arguments).filter(Boolean).join(' '); }
+function uid(p) { return p + Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-3); }
+function clamp(n, a, b) { return Math.max(a, Math.min(b, n)); }
+
+/* ---------- dates ---------- */
+function isoDate(d) {
+  var m = d.getMonth() + 1, day = d.getDate();
+  return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
+}
+function todayISO() { return isoDate(new Date()); }
+function parseDate(s) {
+  if (!s) return null;
+  var p = String(s).split('-');
+  if (p.length < 3) return null;
+  return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+}
+function addDays(s, n) { var d = parseDate(s) || new Date(); d.setDate(d.getDate() + n); return isoDate(d); }
+function dayDiff(fromISO, toISO) {
+  var a = parseDate(fromISO), b = parseDate(toISO);
+  if (!a || !b) return 0;
+  return Math.round((b - a) / 86400000);
+}
+function fmtDay(s) {
+  var d = parseDate(s);
+  if (!d) return 'بدون موعد';
+  return d.getDate() + ' ' + ZX_MONTHS[d.getMonth()];
+}
+function fmtDayFull(s) {
+  var d = parseDate(s);
+  if (!d) return 'بدون موعد';
+  return ZX_DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + ZX_MONTHS[d.getMonth()];
+}
+function fmtStamp(ts) {
+  if (!ts) return '';
+  var d = new Date(ts);
+  var hh = d.getHours(), mm = d.getMinutes();
+  return d.getDate() + ' ' + ZX_MONTHS[d.getMonth()] + ' · ' + (hh < 10 ? '0' : '') + hh + ':' + (mm < 10 ? '0' : '') + mm;
+}
+function dueLabel(task) {
+  if (task.status === 'done') return { text: 'تم ' + fmtDay(task.due), tone: '' };
+  if (!task.due) return { text: 'بدون موعد', tone: '' };
+  var diff = dayDiff(todayISO(), task.due);
+  if (diff < 0) return { text: 'متأخر ' + Math.abs(diff) + ' يوم', tone: 'is-late' };
+  if (diff === 0) return { text: 'اليوم', tone: 'is-today' };
+  if (diff === 1) return { text: 'بكرة', tone: '' };
+  return { text: 'بعد ' + diff + ' يوم', tone: '' };
+}
+
+/* ---------- storage ---------- */
+var store = {
+  mode: 'memory',
+  host: null,
+  init: function (host) {
+    this.host = host || null;
+    if (host) { this.mode = 'host'; return; }
+    try {
+      window.localStorage.setItem('__zx_probe', '1');
+      window.localStorage.removeItem('__zx_probe');
+      this.mode = 'local';
+    } catch (e) { this.mode = 'memory'; }
+  },
+  read: function () {
+    try {
+      var raw = null;
+      if (this.mode === 'host') raw = this.host.get();
+      else if (this.mode === 'local') raw = window.localStorage.getItem(ZX_KEY);
+      if (!raw) return null;
+      var obj = JSON.parse(raw);
+      return obj && typeof obj === 'object' ? obj : null;
+    } catch (e) { return null; }
+  },
+  write: function (state) {
+    var raw = JSON.stringify(state);
+    try {
+      if (this.mode === 'host') { this.host.set(raw); return true; }
+      if (this.mode === 'local') { window.localStorage.setItem(ZX_KEY, raw); return true; }
+    } catch (e) { return false; }
+    return false;
+  },
+  clear: function () {
+    try {
+      if (this.mode === 'local') window.localStorage.removeItem(ZX_KEY);
+      if (this.mode === 'host') this.host.set('');
+    } catch (e) {}
+  },
+  label: function () {
+    if (this.mode === 'local') return 'محفوظ على هذا الجهاز';
+    if (this.mode === 'host') return (this.host && this.host.message && this.host.message()) || 'حفظ عبر العارض';
+    return 'الحفظ التلقائي مش متاح هنا';
+  }
+};
+
+/* ---------- seed (all demo data is flagged so it can be deleted in one tap) ---------- */
+function seedState() {
+  var t = todayISO();
+  var now = Date.now();
+  var depts = [
+    { id: 'dep-admin', name: 'الإدارة', color: '#7c6cff' },
+    { id: 'dep-ops', name: 'التشغيل', color: '#35e39b' },
+    { id: 'dep-prod', name: 'الإنتاج والتنفيذ', color: '#4bb4ff' },
+    { id: 'dep-sales', name: 'التسويق والمبيعات', color: '#ffb020' },
+    { id: 'dep-care', name: 'خدمة العملاء', color: '#ff7ad9' }
+  ];
+  var people = [
+    {
+      id: 'p-me', name: 'أنا', role: 'المالك', deptIds: ['dep-admin'], kind: 'real', owner: true,
+      avail: 'متاح', color: '#35e39b',
+      resp: ['قرارات التسليم', 'متابعة الفريق', 'الموافقة على المخرجات'],
+      lastUpdate: { at: now - 3600e3, text: 'راجعت خطة الأسبوع' }
+    },
+    {
+      id: 'p-ops', name: 'عضو التشغيل', role: 'تشغيل', deptIds: ['dep-ops'], kind: 'demo', demo: true,
+      avail: 'متاح', color: '#4bb4ff',
+      resp: ['متابعة المواعيد', 'تجهيز التقارير الأسبوعية'],
+      lastUpdate: { at: now - 7200e3, text: 'جهّز تقرير الأسبوع' }
+    },
+    {
+      id: 'p-prod', name: 'منفّذ الإنتاج', role: 'إنتاج وتنفيذ', deptIds: ['dep-prod'], kind: 'demo', demo: true,
+      avail: 'مشغول', color: '#ffb020',
+      resp: ['تنفيذ المخرجات', 'تسليم الملفات النهائية'],
+      lastUpdate: { at: now - 5400e3, text: 'شغال على نسخة الموقع' }
+    },
+    {
+      id: 'p-sales', name: 'مسؤول التسويق', role: 'تسويق ومبيعات', deptIds: ['dep-sales'], kind: 'demo', demo: true,
+      avail: 'متاح', color: '#ff7ad9',
+      resp: ['حملات التسويق', 'متابعة العملاء المحتملين'],
+      lastUpdate: { at: now - 18000e3, text: 'حدّث مراحل العملاء' }
+    },
+    {
+      id: 'p-care', name: 'مسؤول العملاء', role: 'خدمة عملاء', deptIds: ['dep-care'], kind: 'demo', demo: true,
+      avail: 'بعيد', color: '#9d8cff',
+      resp: ['الرد على الاستفسارات', 'تجميع ملاحظات العملاء'],
+      lastUpdate: { at: now - 90000e3, text: 'أجاب على ٤ استفسارات' }
+    }
+  ];
+  var tasks = [
+    {
+      id: 't-site', title: 'تجهيز نسخة الموقع الأولى', project: 'موقع الشركة',
+      owner: 'p-prod', due: addDays(t, -2), status: 'doing', output: 'لينك معاينة شغال',
+      created: now - 6 * 86400e3, updated: now - 5 * 3600e3, demo: true,
+      handoffs: [{ from: 'p-me', to: 'p-prod', at: now - 3 * 86400e3, delivered: 'محتوى الصفحات والهوية', next: 'p-me' }],
+      lastUpdate: 'شغال على نسخة الموقع'
+    },
+    {
+      id: 't-quote', title: 'مراجعة عرض السعر قبل الإرسال', project: 'تشغيل أسبوعي',
+      owner: 'p-sales', due: t, status: 'review', output: 'موافقة أو تعديل',
+      created: now - 4 * 86400e3, updated: now - 7200e3, demo: true, needsOwner: true,
+      handoffs: [{ from: 'p-ops', to: 'p-sales', at: now - 2 * 86400e3, delivered: 'بنود التكلفة', next: 'p-me' }],
+      lastUpdate: 'مستني قرارك على السعر'
+    },
+    {
+      id: 't-script', title: 'كتابة سكربت رسائل المتابعة', project: 'موقع الشركة',
+      owner: 'p-sales', due: t, status: 'new', output: '٣ نسخ نصية',
+      created: now - 2 * 86400e3, updated: now - 2 * 86400e3, demo: true, handoffs: []
+    },
+    {
+      id: 't-report', title: 'تسليم تقرير الأسبوع', project: 'تشغيل أسبوعي',
+      owner: 'p-ops', due: addDays(t, 2), status: 'doing', output: 'تقرير PDF',
+      created: now - 3 * 86400e3, updated: now - 86400e3, demo: true, handoffs: []
+    },
+    {
+      id: 't-care', title: 'الرد على استفسارات العملاء', project: 'تشغيل أسبوعي',
+      owner: 'p-care', due: addDays(t, 1), status: 'new', output: 'ملخص الأسئلة المتكررة',
+      created: now - 86400e3, updated: now - 86400e3, demo: true, handoffs: []
+    },
+    {
+      id: 't-brand', title: 'اختيار اتجاه الهوية البصرية', project: 'موقع الشركة',
+      owner: 'p-me', due: addDays(t, 3), status: 'review', output: 'اختيار نهائي',
+      created: now - 5 * 86400e3, updated: now - 4000e3, demo: true, needsOwner: true, handoffs: []
+    },
+    {
+      id: 't-archive', title: 'أرشفة ملفات المشروع القديم', project: 'تشغيل أسبوعي',
+      owner: 'p-ops', due: addDays(t, -4), status: 'done', output: 'مجلد مؤرشف',
+      created: now - 9 * 86400e3, updated: now - 4 * 86400e3, demo: true, handoffs: []
+    }
+  ];
+  var leads = [
+    { id: 'l1', name: 'عميل محتمل ١', stage: 'عرض', lastChannel: 'واتساب', lastAt: addDays(t, -1), next: 'إرسال العرض النهائي', nextAt: addDays(t, 1), demo: true },
+    { id: 'l2', name: 'عميل محتمل ٢', stage: 'تواصل', lastChannel: 'مكالمة', lastAt: addDays(t, -3), next: 'متابعة بعد أسبوع', nextAt: addDays(t, 4), demo: true },
+    { id: 'l3', name: 'عميل محتمل ٣', stage: 'جديد', lastChannel: 'استمارة', lastAt: t, next: 'أول تواصل', nextAt: addDays(t, 1), demo: true }
+  ];
+  return {
+    v: 1,
+    name: 'ZERO',
+    tagline: 'مقر افتراضي',
+    officeName: 'المقر',
+    accent: '#35e39b',
+    settings: { leads: true },
+    viewAs: { mode: 'owner', id: '' },
+    depts: depts,
+    people: people,
+    tasks: tasks,
+    leads: leads,
+    log: [
+      { at: now - 7200e3, text: 'عرض السعر اتحوّل لبانتظار المراجعة' },
+      { at: now - 86400e3, text: 'تقرير الأسبوع اتسند لعضو التشغيل' },
+      { at: now - 3 * 86400e3, text: 'نسخة الموقع اتسلّمت للإنتاج' }
+    ],
+    savedAt: now
+  };
+}
+
+function normalize(s) {
+  if (!s || typeof s !== 'object' || !Array.isArray(s.people)) return seedState();
+  s.v = 1;
+  s.name = s.name || 'ZERO';
+  s.tagline = s.tagline || 'مقر افتراضي';
+  s.officeName = s.officeName || 'المقر';
+  s.accent = s.accent || '#35e39b';
+  s.settings = s.settings || {};
+  if (typeof s.settings.leads !== 'boolean') s.settings.leads = true;
+  s.viewAs = s.viewAs || { mode: 'owner', id: '' };
+  s.depts = Array.isArray(s.depts) ? s.depts : [];
+  s.tasks = Array.isArray(s.tasks) ? s.tasks : [];
+  s.leads = Array.isArray(s.leads) ? s.leads : [];
+  s.log = Array.isArray(s.log) ? s.log : [];
+  s.tasks.forEach(function (t) {
+    if (!t.handoffs) t.handoffs = [];
+    if (!ZX_STATUS[t.status]) t.status = 'new';
+  });
+  s.people.forEach(function (p) {
+    if (!p.deptIds) p.deptIds = [];
+    if (!p.resp) p.resp = [];
+  });
+  return s;
+}
+
+/* ---------- lookups ---------- */
+function person(id) { return (ZX.state.people || []).filter(function (p) { return p.id === id; })[0] || null; }
+function dept(id) { return (ZX.state.depts || []).filter(function (d) { return d.id === id; })[0] || null; }
+function task(id) { return (ZX.state.tasks || []).filter(function (t) { return t.id === id; })[0] || null; }
+function lead(id) { return (ZX.state.leads || []).filter(function (l) { return l.id === id; })[0] || null; }
+function personName(id) { var p = person(id); return p ? p.name : 'غير مسند'; }
+function personDepts(p) {
+  if (!p) return [];
+  return (p.deptIds || []).map(dept).filter(Boolean);
+}
+function deptPeople(id) { return ZX.state.people.filter(function (p) { return (p.deptIds || []).indexOf(id) >= 0; }); }
+function tasksOf(personId) { return ZX.state.tasks.filter(function (t) { return t.owner === personId; }); }
+function openTasksOf(personId) { return tasksOf(personId).filter(function (t) { return t.status !== 'done'; }); }
+function initials(name) {
+  var parts = String(name || '؟').trim().split(/\s+/);
+  return parts.length > 1 ? (parts[0][0] + parts[1][0]) : parts[0].slice(0, 2);
+}
+function avatarFor(p) {
+  return h('span', { class: 'zx-av', style: { background: p.color || '#35e39b' }, 'aria-hidden': 'true' }, initials(p.name));
+}
+function logEvent(text) {
+  ZX.state.log.unshift({ at: Date.now(), text: text });
+  if (ZX.state.log.length > 60) ZX.state.log.length = 60;
+}
+
+
+'use strict';
+
+/* ==========================================================================
+   ZERO virtual office — first-person 3D room (three.js)
+   You walk in, look around, walk up to a person or the task board and tap it.
+   ========================================================================== */
+
+var ROOM = { w: 16, d: 11, h: 3.25 };
+
+/* desk cluster per department: position, plus the direction people face (into the room) */
+var ZONES = [
+  { id: 'dep-admin', x: 2.9, z: -4.6, fx: 0, fz: 1 },
+  { id: 'dep-ops', x: -6.7, z: -3.4, fx: 1, fz: 0 },
+  { id: 'dep-prod', x: -6.7, z: 1.6, fx: 1, fz: 0 },
+  { id: 'dep-sales', x: 6.7, z: -3.4, fx: -1, fz: 0 },
+  { id: 'dep-care', x: 6.7, z: 1.6, fx: -1, fz: 0 }
+];
+
+function zoneFor(deptId, index) {
+  var z = ZONES.filter(function (x) { return x.id === deptId; })[0];
+  if (z) return z;
+  return { id: deptId || 'dep-extra', x: -1 + (index % 3) * 2.4, z: 3.4, fx: 0, fz: -1 };
+}
+
+function makeWoodTexture(THREE) {
+  var c = document.createElement('canvas');
+  c.width = 512; c.height = 512;
+  var g = c.getContext('2d');
+  g.fillStyle = '#8b6a49'; g.fillRect(0, 0, 512, 512);
+  for (var y = 0; y < 512; y += 64) {
+    var shade = 0.82 + Math.random() * 0.28;
+    g.fillStyle = 'rgba(' + Math.round(139 * shade) + ',' + Math.round(106 * shade) + ',' + Math.round(73 * shade) + ',1)';
+    g.fillRect(0, y, 512, 62);
+    g.fillStyle = 'rgba(60,40,26,.35)';
+    g.fillRect(0, y + 62, 512, 2);
+    for (var i = 0; i < 26; i++) {
+      g.fillStyle = 'rgba(70,48,30,.10)';
+      g.fillRect(Math.random() * 512, y + Math.random() * 58, 30 + Math.random() * 120, 1.2);
+    }
+  }
+  var tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(5, 3.4);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function makeBoardTexture(THREE, tasks, statuses) {
+  var c = document.createElement('canvas');
+  c.width = 1024; c.height = 576;
+  var g = c.getContext('2d');
+  g.fillStyle = '#121a25'; g.fillRect(0, 0, 1024, 576);
+  g.strokeStyle = 'rgba(255,255,255,.10)'; g.lineWidth = 6;
+  g.strokeRect(3, 3, 1018, 570);
+  var colW = 1024 / 4;
+  for (var i = 0; i < 4; i++) {
+    var st = statuses[i] || { id: 'new', label: '', color: '#4bb4ff' };
+    var x = 1024 - (i + 1) * colW;
+    var list = tasks.filter(function (t) { return t.status === st.id; });
+    g.fillStyle = 'rgba(255,255,255,.04)';
+    g.fillRect(x + 10, 74, colW - 20, 480);
+    g.fillStyle = st.color;
+    g.fillRect(x + 10, 74, colW - 20, 6);
+    g.fillStyle = '#e9eefc';
+    g.font = '600 30px system-ui, "Segoe UI", Tahoma, sans-serif';
+    g.textAlign = 'center'; g.direction = 'rtl';
+    g.fillText(st.label, x + colW / 2, 52);
+    g.fillStyle = st.color;
+    g.beginPath(); g.arc(x + colW / 2, 120, 27, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#0d1117';
+    g.font = '700 30px system-ui, sans-serif';
+    g.fillText(String(list.length), x + colW / 2, 131);
+    g.textAlign = 'right'; g.direction = 'rtl';
+    var y = 200;
+    for (var k = 0; k < Math.min(list.length, 4); k++) {
+      g.fillStyle = 'rgba(255,255,255,.07)';
+      g.fillRect(x + 26, y - 34, colW - 52, 64);
+      g.fillStyle = '#dfe7f6';
+      g.font = '500 22px system-ui, Tahoma, sans-serif';
+      var title = list[k].title.length > 20 ? list[k].title.slice(0, 19) + '…' : list[k].title;
+      g.fillText(title, x + colW - 40, y + 7);
+      y += 78;
+    }
+  }
+  var tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function makeSignTexture(THREE, label, color) {
+  var c = document.createElement('canvas');
+  c.width = 512; c.height = 128;
+  var g = c.getContext('2d');
+  g.fillStyle = 'rgba(20,15,10,.92)';
+  g.fillRect(0, 0, 512, 128);
+  g.fillStyle = color;
+  g.fillRect(0, 0, 10, 128);
+  g.fillStyle = '#f6ead8';
+  g.font = '600 54px system-ui, "Segoe UI", Tahoma, sans-serif';
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = 'rtl';
+  g.fillText(label, 256, 68);
+  var tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function createOffice3D() {
+  var THREE = window.THREE;
+  if (!THREE) return null;
+
+  var st = {
+    THREE: THREE,
+    mounted: false,
+    raf: 0,
+    yaw: 0, pitch: -0.03,
+    pos: new THREE.Vector3(0.4, 1.62, 3.5),
+    keys: {},
+    joy: { on: false, x: 0, y: 0, id: null },
+    drag: null,
+    people: [], pickables: [], obstacles: [],
+    labels: [],
+    board: null, boardTex: null, boardPos: new THREE.Vector3(-0.4, 1.72, -5.3),
+    onPick: function () {},
+    canvas: null, overlay: null, renderer: null, scene: null, camera: null,
+    clock: 0, walkPhase: 0,
+    sig: ''
+  };
+
+  function init() {
+    var renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    } catch (e) { return false; }
+    st.renderer = renderer;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    if ('outputColorSpace' in renderer) renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+
+    var scene = new THREE.Scene();
+    scene.background = new THREE.Color('#1b1410');
+    scene.fog = new THREE.Fog('#241b13', 12, 26);
+    st.scene = scene;
+
+    var camera = new THREE.PerspectiveCamera(70, 1, 0.05, 70);
+    camera.rotation.order = 'YXZ';
+    st.camera = camera;
+
+    /* ---------- light: warm interior ---------- */
+    scene.add(new THREE.HemisphereLight('#ffe6c2', '#2a2018', 0.75));
+    var sun = new THREE.DirectionalLight('#fff1d4', 1.35);
+    sun.position.set(4, 7, 5);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(1024, 1024);
+    sun.shadow.camera.left = -11; sun.shadow.camera.right = 11;
+    sun.shadow.camera.top = 11; sun.shadow.camera.bottom = -11;
+    sun.shadow.camera.near = 0.5; sun.shadow.camera.far = 26;
+    sun.shadow.bias = -0.0013;
+    scene.add(sun);
+    [[-4.6, -1.4], [1.6, 0.6], [5.4, -3.4]].forEach(function (p) {
+      var lamp = new THREE.PointLight('#ffcf96', 7.5, 12, 2);
+      lamp.position.set(p[0], 2.8, p[1]);
+      scene.add(lamp);
+      var shade = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.32, 0.24, 0.13, 16),
+        new THREE.MeshStandardMaterial({ color: '#f7e6c8', emissive: '#ffb96a', emissiveIntensity: 1.5, roughness: 0.6 })
+      );
+      shade.position.set(p[0], 3.0, p[1]);
+      scene.add(shade);
+    });
+
+    /* ---------- shell ---------- */
+    var floor = new THREE.Mesh(
+      new THREE.BoxGeometry(ROOM.w, 0.2, ROOM.d),
+      new THREE.MeshStandardMaterial({ map: makeWoodTexture(THREE), roughness: 0.76, metalness: 0.02 })
+    );
+    floor.position.y = -0.1;
+    floor.receiveShadow = true;
+    scene.add(floor);
+
+    var wallMat = new THREE.MeshStandardMaterial({ color: '#c9b397', roughness: 0.95 });
+    var wallMatDark = new THREE.MeshStandardMaterial({ color: '#a08969', roughness: 0.95 });
+    function wall(w, h, d, x, y, z, mat) {
+      var m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat || wallMat);
+      m.position.set(x, y, z);
+      m.receiveShadow = true;
+      scene.add(m);
+      return m;
+    }
+    wall(ROOM.w, ROOM.h, 0.24, 0, ROOM.h / 2, -ROOM.d / 2);
+    wall(0.24, ROOM.h, ROOM.d, -ROOM.w / 2, ROOM.h / 2, 0, wallMatDark);
+    wall(0.24, ROOM.h, ROOM.d, ROOM.w / 2, ROOM.h / 2, 0, wallMatDark);
+
+    /* dark ceiling with beams so the top of the frame does not read as a wall */
+    var ceil = new THREE.Mesh(new THREE.PlaneGeometry(ROOM.w, ROOM.d), new THREE.MeshStandardMaterial({ color: '#3a2d20', roughness: 1 }));
+    ceil.rotation.x = Math.PI / 2;
+    ceil.position.y = ROOM.h;
+    scene.add(ceil);
+    for (var bi = -1; bi <= 1; bi++) {
+      var beam = new THREE.Mesh(new THREE.BoxGeometry(ROOM.w, 0.16, 0.22), new THREE.MeshStandardMaterial({ color: '#4d3a27', roughness: 0.9 }));
+      beam.position.set(0, ROOM.h - 0.1, bi * 3.2);
+      scene.add(beam);
+    }
+
+    /* windows on the right wall: daylight */
+    [-3.0, -0.2, 2.6].forEach(function (z) {
+      var win = new THREE.Mesh(
+        new THREE.PlaneGeometry(1.9, 1.45),
+        new THREE.MeshStandardMaterial({ color: '#d6ebff', emissive: '#bcd9ff', emissiveIntensity: 1.25, roughness: 0.4 })
+      );
+      win.rotation.y = -Math.PI / 2;
+      win.position.set(ROOM.w / 2 - 0.14, 1.9, z);
+      scene.add(win);
+      var fr = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.6, 2.06), new THREE.MeshStandardMaterial({ color: '#5c4a36', roughness: 0.8 }));
+      fr.position.set(ROOM.w / 2 - 0.16, 1.9, z);
+      scene.add(fr);
+    });
+
+    /* ---------- task board on the back wall ---------- */
+    var boardGroup = new THREE.Group();
+    var frame = new THREE.Mesh(new THREE.BoxGeometry(4.6, 2.6, 0.12), new THREE.MeshStandardMaterial({ color: '#3b2c1e', roughness: 0.7 }));
+    frame.castShadow = true;
+    boardGroup.add(frame);
+    st.board = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 2.4), new THREE.MeshBasicMaterial({ color: '#ffffff' }));
+    st.board.position.set(0, 0, 0.075);
+    st.board.userData.board = true;
+    boardGroup.add(st.board);
+    boardGroup.position.set(-0.4, 1.72, -ROOM.d / 2 + 0.16);
+    scene.add(boardGroup);
+    st.boardPos.set(-0.4, 1.72, -ROOM.d / 2 + 0.16);
+    var bl = new THREE.PointLight('#fff0d2', 5, 6.5, 2);
+    bl.position.set(-0.4, 2.7, -ROOM.d / 2 + 1.2);
+    scene.add(bl);
+
+    /* ---------- meeting room, back-left, glass ---------- */
+    var glassMat = new THREE.MeshStandardMaterial({ color: '#bfe6ff', transparent: true, opacity: 0.2, roughness: 0.15, metalness: 0.1 });
+    var mrX = -4.0, mrZ = -4.2;
+    var gw1 = new THREE.Mesh(new THREE.BoxGeometry(3.6, 2.3, 0.05), glassMat);
+    gw1.position.set(mrX, 1.15, mrZ + 1.45); scene.add(gw1);
+    var gw2 = new THREE.Mesh(new THREE.BoxGeometry(0.05, 2.3, 2.9), glassMat);
+    gw2.position.set(mrX + 1.8, 1.15, mrZ); scene.add(gw2);
+    var table = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.08, 1.1), new THREE.MeshStandardMaterial({ color: '#6b4b31', roughness: 0.5 }));
+    table.position.set(mrX, 0.74, mrZ); table.castShadow = true; scene.add(table);
+    for (var mi = 0; mi < 4; mi++) {
+      var mc = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.06, 0.42), new THREE.MeshStandardMaterial({ color: '#2f3a4a', roughness: 0.85 }));
+      mc.position.set(mrX - 0.7 + (mi % 2) * 1.4, 0.45, mrZ - 0.8 + Math.floor(mi / 2) * 1.6);
+      mc.castShadow = true; scene.add(mc);
+    }
+
+    /* ---------- reception counter (opens the leads view) ---------- */
+    var counter = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.05, 0.65), new THREE.MeshStandardMaterial({ color: '#7a5b3d', roughness: 0.6 }));
+    counter.position.set(5.3, 0.52, 3.6);
+    counter.castShadow = true; counter.receiveShadow = true;
+    counter.userData.reception = true;
+    scene.add(counter);
+    st.pickables.push(counter);
+    var sign = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.42, 0.05), new THREE.MeshStandardMaterial({ color: '#2b2016', emissive: '#ffb96a', emissiveIntensity: 0.4 }));
+    sign.position.set(5.3, 1.4, 3.9); scene.add(sign);
+
+    /* entrance door behind the camera */
+    var door = new THREE.Mesh(new THREE.BoxGeometry(2.0, 2.3, 0.1), new THREE.MeshStandardMaterial({ color: '#3a2b1d', roughness: 0.8 }));
+    door.position.set(-3.0, 1.15, ROOM.d / 2 - 0.16);
+    scene.add(door);
+
+    /* a few plants for life */
+    [[-7.2, 4.4], [7.2, 4.4], [-7.4, -1.0], [0.4, -4.9]].forEach(function (p) {
+      var pot = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.17, 0.34, 12), new THREE.MeshStandardMaterial({ color: '#8a5a3a', roughness: 0.9 }));
+      pot.position.set(p[0], 0.17, p[1]);
+      pot.castShadow = true;
+      scene.add(pot);
+      var leaf = new THREE.Mesh(new THREE.SphereGeometry(0.4, 10, 8), new THREE.MeshStandardMaterial({ color: '#3f7a45', roughness: 0.9 }));
+      leaf.position.set(p[0], 0.72, p[1]);
+      leaf.scale.set(1, 1.25, 1);
+      leaf.castShadow = true;
+      scene.add(leaf);
+    });
+    return true;
+  }
+
+  /* ---------- furniture ---------- */
+  /* the desk faces +z (the direction its owner looks); the chair sits on the -z side */
+  function deskUnit(THREE, x, z, rot, deptColor) {
+    var g = new THREE.Group();
+    var topMat = new THREE.MeshStandardMaterial({ color: '#b9895a', roughness: 0.55 });
+    var legMat = new THREE.MeshStandardMaterial({ color: '#4a4038', roughness: 0.7 });
+    var top = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.07, 0.85), topMat);
+    top.position.y = 0.75; top.castShadow = true; top.receiveShadow = true;
+    g.add(top);
+    [[-0.76, -0.34], [-0.76, 0.34], [0.76, -0.34], [0.76, 0.34]].forEach(function (p) {
+      var leg = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.75, 0.07), legMat);
+      leg.position.set(p[0], 0.375, p[1]);
+      leg.castShadow = true;
+      g.add(leg);
+    });
+    var screen = new THREE.Mesh(new THREE.BoxGeometry(0.64, 0.4, 0.03), new THREE.MeshStandardMaterial({ color: '#101820', emissive: '#3d7fd0', emissiveIntensity: 0.6, roughness: 0.4 }));
+    screen.position.set(0, 1.0, 0.18);
+    screen.rotation.x = 0.12;
+    g.add(screen);
+    var stand = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.16, 0.06), legMat);
+    stand.position.set(0, 0.85, 0.18);
+    g.add(stand);
+    var mug = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.04, 0.1, 10), new THREE.MeshStandardMaterial({ color: deptColor || '#35e39b', roughness: 0.6 }));
+    mug.position.set(0.62, 0.83, -0.16);
+    g.add(mug);
+    var seat = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.08, 0.5), new THREE.MeshStandardMaterial({ color: '#2e3947', roughness: 0.85 }));
+    seat.position.set(0, 0.45, -0.8);
+    seat.castShadow = true;
+    g.add(seat);
+    var back = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.6, 0.08), new THREE.MeshStandardMaterial({ color: '#2e3947', roughness: 0.85 }));
+    back.position.set(0, 0.78, -1.02);
+    g.add(back);
+    g.position.set(x, 0, z);
+    g.rotation.y = rot;
+    return g;
+  }
+
+  function person3D(THREE, p, color, seated, x, z, rot) {
+    var g = new THREE.Group();
+    var shirt = new THREE.MeshStandardMaterial({ color: color, roughness: 0.72 });
+    var skin = new THREE.MeshStandardMaterial({ color: '#e3b58e', roughness: 0.85 });
+    var hairMat = new THREE.MeshStandardMaterial({ color: '#231a14', roughness: 0.9 });
+    var trouser = new THREE.MeshStandardMaterial({ color: '#2b3441', roughness: 0.9 });
+
+    var torso, head, armL, armR;
+    if (seated) {
+      torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.19, 0.32, 4, 10), shirt);
+      torso.position.y = 0.86;
+      g.add(torso);
+      var lapL = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.14, 0.46), trouser);
+      lapL.position.set(-0.1, 0.5, 0.2); g.add(lapL);
+      var lapR = lapL.clone(); lapR.position.x = 0.1; g.add(lapR);
+      armL = new THREE.Mesh(new THREE.CapsuleGeometry(0.055, 0.26, 3, 8), shirt);
+      armL.position.set(-0.23, 0.9, 0.08); armL.rotation.z = 0.2; armL.rotation.x = -0.5; g.add(armL);
+      armR = armL.clone(); armR.position.x = 0.23; armR.rotation.z = -0.2; g.add(armR);
+      head = new THREE.Mesh(new THREE.SphereGeometry(0.145, 18, 14), skin);
+      head.position.y = 1.17;
+      g.add(head);
+    } else {
+      [-0.11, 0.11].forEach(function (dx) {
+        var leg = new THREE.Mesh(new THREE.CapsuleGeometry(0.075, 0.55, 3, 8), trouser);
+        leg.position.set(dx, 0.42, 0);
+        g.add(leg);
+      });
+      torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.2, 0.42, 4, 10), shirt);
+      torso.position.y = 1.08;
+      g.add(torso);
+      armL = new THREE.Mesh(new THREE.CapsuleGeometry(0.06, 0.36, 3, 8), shirt);
+      armL.position.set(-0.27, 1.06, 0); armL.rotation.z = 0.18; g.add(armL);
+      armR = armL.clone(); armR.position.x = 0.27; armR.rotation.z = -0.18; g.add(armR);
+      head = new THREE.Mesh(new THREE.SphereGeometry(0.155, 18, 14), skin);
+      head.position.y = 1.52;
+      g.add(head);
+    }
+    var hair = new THREE.Mesh(new THREE.SphereGeometry(0.16, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.62), hairMat);
+    hair.position.copy(head.position);
+    hair.position.y += 0.035;
+    g.add(hair);
+    /* face-side marker so you can tell which way someone is looking */
+    var nose = new THREE.Mesh(new THREE.SphereGeometry(0.032, 8, 6), skin);
+    nose.position.set(0, head.position.y - 0.01, 0.14);
+    g.add(nose);
+    var badge = new THREE.Mesh(new THREE.SphereGeometry(0.032, 8, 6), new THREE.MeshStandardMaterial({ color: color, emissive: color, emissiveIntensity: 0.5 }));
+    badge.position.set(0.13, seated ? 1.0 : 1.24, 0.14);
+    g.add(badge);
+
+    g.position.set(x, 0, z);
+    g.rotation.y = rot;
+    g.userData = { personId: p.id, phase: Math.random() * 6.28, head: head, armL: armL, armR: armR, seated: seated };
+    g.traverse(function (o) { if (o.isMesh) { o.castShadow = true; o.userData.personId = p.id; } });
+    return g;
+  }
+
+  /* ---------- build / sync ---------- */
+  function build(data) {
+    var THREE = st.THREE;
+    if (st.peopleGroup) { st.scene.remove(st.peopleGroup); disposeTree(st.peopleGroup); }
+    if (st.deptGroup) { st.scene.remove(st.deptGroup); disposeTree(st.deptGroup); }
+    st.peopleGroup = new THREE.Group();
+    st.deptGroup = new THREE.Group();
+    st.scene.add(st.peopleGroup);
+    st.scene.add(st.deptGroup);
+    st.people = [];
+    st.pickables = [st.board];
+    st.obstacles = [];
+
+    var depts = data.depts || [];
+    var slots = {};
+
+    depts.forEach(function (d, di) {
+      var z = zoneFor(d.id, di);
+      var rug = new THREE.Mesh(
+        new THREE.PlaneGeometry(4.2, 3.1),
+        new THREE.MeshStandardMaterial({ color: d.color, transparent: true, opacity: 0.13, roughness: 1 })
+      );
+      rug.rotation.x = -Math.PI / 2;
+      rug.position.set(z.x, 0.012, z.z + 0.35);
+      st.deptGroup.add(rug);
+
+      var signTex = makeSignTexture(THREE, d.name, d.color);
+      var signMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 0.42), new THREE.MeshBasicMaterial({ map: signTex, transparent: true }));
+      var ang = Math.atan2(-z.fx, -z.fz);
+      signMesh.position.set(z.x + z.fx * 0.1, 2.55, z.z - z.fz * 0.1);
+      signMesh.rotation.y = ang + Math.PI;
+      st.deptGroup.add(signMesh);
+    });
+
+    (data.people || []).forEach(function (p, i) {
+      var d = depts.filter(function (x) { return p.deptIds && p.deptIds.indexOf(x.id) >= 0; })[0] || depts[0] || { id: 'dep-admin', color: '#35e39b' };
+      var z = zoneFor(d.id, 0);
+      var idx = slots[d.id] || 0;
+      slots[d.id] = idx + 1;
+
+      /* second desk along the wall, then a standing spot */
+      var along = idx === 0 ? 0 : (idx === 1 ? 2.1 : 0);
+      var perpX = z.fz, perpZ = -z.fx;
+      var deskX = z.x + perpX * along;
+      var deskZ = z.z + perpZ * along;
+      var seated = idx < 2;
+      var rot = Math.atan2(z.fx, z.fz);
+      var px, pz;
+
+      if (seated) {
+        var desk = deskUnit(THREE, deskX, deskZ, rot, d.color);
+        st.deptGroup.add(desk);
+        st.obstacles.push({ minX: deskX - 0.95, maxX: deskX + 0.95, minZ: deskZ - 0.95, maxZ: deskZ + 0.95 });
+        px = deskX - z.fx * 0.8;
+        pz = deskZ - z.fz * 0.8;
+      } else {
+        var k = idx - 2;
+        px = deskX + perpX * (1.6 + (k % 2) * 1.0) + z.fx * (0.4 + Math.floor(k / 2) * 0.8);
+        pz = deskZ + perpZ * (1.6 + (k % 2) * 1.0) + z.fz * (0.4 + Math.floor(k / 2) * 0.8);
+        rot = Math.atan2(-z.fx, -z.fz);
+      }
+
+      var g = person3D(THREE, p, d.color || '#35e39b', seated, px, pz, rot);
+      st.peopleGroup.add(g);
+      st.people.push({ group: g, person: p, color: d.color || '#35e39b' });
+      g.traverse(function (o) { if (o.isMesh) st.pickables.push(o); });
+    });
+
+    if (st.labelLayer) {
+      st.labelLayer.textContent = '';
+      st.labels = st.people.map(function (pp) {
+        var el = document.createElement('div');
+        el.className = 'zx-3d-label';
+        el.textContent = pp.person.name;
+        el.style.borderColor = pp.color + '99';
+        st.labelLayer.appendChild(el);
+        return { el: el, p: pp };
+      });
+    }
+    updateBoard(data);
+  }
+
+  function updateBoard(data) {
+    var THREE = st.THREE;
+    if (!st.board) return;
+    var statuses = (typeof ZX_STATUS_LIST !== 'undefined') ? ZX_STATUS_LIST : [];
+    if (st.boardTex) st.boardTex.dispose();
+    st.boardTex = makeBoardTexture(THREE, data.tasks || [], statuses);
+    st.board.material.map = st.boardTex;
+    st.board.material.needsUpdate = true;
+  }
+
+  function disposeTree(obj) {
+    obj.traverse(function (o) {
+      if (o.geometry) o.geometry.dispose();
+      if (o.material) {
+        var mats = Array.isArray(o.material) ? o.material : [o.material];
+        mats.forEach(function (m) { if (m.map && m.map !== st.boardTex) m.map.dispose(); m.dispose(); });
+      }
+    });
+  }
+
+  /* ---------- input ---------- */
+  function bindInput() {
+    st.canvas.addEventListener('pointerdown', onDown);
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('keyup', onKeyUp);
+    st.joyEl.addEventListener('pointerdown', onJoyDown);
+    window.addEventListener('pointermove', onJoyMove);
+    window.addEventListener('pointerup', onJoyUp);
+  }
+  function unbindInput() {
+    if (st.canvas) st.canvas.removeEventListener('pointerdown', onDown);
+    window.removeEventListener('pointermove', onMove);
+    window.removeEventListener('pointerup', onUp);
+    window.removeEventListener('keydown', onKeyDown);
+    window.removeEventListener('keyup', onKeyUp);
+    if (st.joyEl) st.joyEl.removeEventListener('pointerdown', onJoyDown);
+    window.removeEventListener('pointermove', onJoyMove);
+    window.removeEventListener('pointerup', onJoyUp);
+  }
+
+  function onDown(e) {
+    if (st.joyEl && st.joyEl.contains(e.target)) return;
+    st.drag = { x: e.clientX, y: e.clientY, t: Date.now(), moved: 0 };
+  }
+  function onMove(e) {
+    if (!st.drag) return;
+    var dx = e.clientX - st.drag.x, dy = e.clientY - st.drag.y;
+    st.drag.x = e.clientX; st.drag.y = e.clientY;
+    st.drag.moved += Math.abs(dx) + Math.abs(dy);
+    st.yaw -= dx * 0.0034;
+    st.pitch = Math.max(-1.15, Math.min(1.15, st.pitch - dy * 0.0028));
+  }
+  function onUp(e) {
+    if (!st.drag) return;
+    var d = st.drag;
+    st.drag = null;
+    if (d.moved < 12 && Date.now() - d.t < 500) tapAt(e.clientX, e.clientY);
+  }
+  function onKeyDown(e) {
+    var k = (e.key || '').toLowerCase();
+    if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].indexOf(k) >= 0) {
+      st.keys[k] = true;
+      if (k.indexOf('arrow') === 0 && e.preventDefault) e.preventDefault();
+    }
+  }
+  function onKeyUp(e) { st.keys[(e.key || '').toLowerCase()] = false; }
+
+  function onJoyDown(e) { e.preventDefault(); st.joy.on = true; st.joy.id = e.pointerId; onJoyMove(e); }
+  function onJoyMove(e) {
+    if (!st.joy.on || e.pointerId !== st.joy.id) return;
+    var r = st.joyEl.getBoundingClientRect();
+    var dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
+    var dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+    var len = Math.hypot(dx, dy);
+    if (len > 1) { dx /= len; dy /= len; }
+    st.joy.x = dx; st.joy.y = dy;
+    if (st.joyKnob) st.joyKnob.style.transform = 'translate(' + (dx * 30) + 'px,' + (dy * 30) + 'px)';
+  }
+  function onJoyUp(e) {
+    if (e.pointerId !== st.joy.id) return;
+    st.joy.on = false; st.joy.x = 0; st.joy.y = 0;
+    if (st.joyKnob) st.joyKnob.style.transform = 'translate(0,0)';
+  }
+
+  function tapAt(clientX, clientY) {
+    var THREE = st.THREE;
+    var rect = st.canvas.getBoundingClientRect();
+    var ndc = new THREE.Vector2(
+      ((clientX - rect.left) / rect.width) * 2 - 1,
+      -((clientY - rect.top) / rect.height) * 2 + 1
+    );
+    var ray = new THREE.Raycaster();
+    ray.setFromCamera(ndc, st.camera);
+    var hits = ray.intersectObjects(st.pickables, false);
+    for (var i = 0; i < hits.length; i++) {
+      var o = hits[i].object;
+      if (o.userData && o.userData.personId) {
+        if (hits[i].distance < 7) { st.onPick('person', o.userData.personId); return; }
+      }
+      if (o.userData && o.userData.board) {
+        if (hits[i].distance < 6.5) { st.onPick('board'); return; }
+        st.flash('اقرب من لوحة المهام الأول');
+        return;
+      }
+      if (o.userData && o.userData.reception) { st.onPick('reception'); return; }
+    }
+  }
+
+  st.flash = function (msg) {
+    if (!st.hintEl) return;
+    st.hintEl.textContent = msg;
+    st.hintEl.classList.add('is-loud');
+    clearTimeout(st.flashT);
+    st.flashT = setTimeout(function () { st.hintEl.classList.remove('is-loud'); st.hintEl.textContent = st.baseHint; }, 2400);
+  };
+
+  /* ---------- per frame ---------- */
+  var tmpV = null;
+  function frame(now) {
+    if (!st.mounted) return;
+    st.raf = requestAnimationFrame(frame);
+    var THREE = st.THREE;
+    if (!tmpV) tmpV = new THREE.Vector3();
+    var dt = Math.min(0.05, (now - (st.last || now)) / 1000);
+    st.last = now;
+    st.clock += dt;
+
+    var mf = 0, mr = 0;
+    if (st.joy.on) { mf -= st.joy.y; mr += st.joy.x; }
+    if (st.keys['w'] || st.keys['arrowup']) mf += 1;
+    if (st.keys['s'] || st.keys['arrowdown']) mf -= 1;
+    if (st.keys['a'] || st.keys['arrowleft']) mr -= 1;
+    if (st.keys['d'] || st.keys['arrowright']) mr += 1;
+    var mag = Math.hypot(mf, mr);
+    if (mag > 1) { mf /= mag; mr /= mag; }
+    if (mag > 0.05) {
+      var fx = -Math.sin(st.yaw), fz = -Math.cos(st.yaw);
+      var rx = Math.cos(st.yaw), rz = -Math.sin(st.yaw);
+      var nx = st.pos.x + (fx * mf + rx * mr) * 2.6 * dt;
+      var nz = st.pos.z + (fz * mf + rz * mr) * 2.6 * dt;
+      nx = Math.max(-ROOM.w / 2 + 0.6, Math.min(ROOM.w / 2 - 0.6, nx));
+      nz = Math.max(-ROOM.d / 2 + 0.7, Math.min(ROOM.d / 2 - 0.6, nz));
+      for (var i = 0; i < st.obstacles.length; i++) {
+        var o = st.obstacles[i];
+        if (nx > o.minX && nx < o.maxX && nz > o.minZ && nz < o.maxZ) {
+          var pL = nx - o.minX, pR = o.maxX - nx, pT = nz - o.minZ, pB = o.maxZ - nz;
+          var m = Math.min(pL, pR, pT, pB);
+          if (m === pL) nx = o.minX; else if (m === pR) nx = o.maxX;
+          else if (m === pT) nz = o.minZ; else nz = o.maxZ;
+        }
+      }
+      st.pos.x = nx; st.pos.z = nz;
+      st.walkPhase += dt * 9;
+    } else {
+      st.walkPhase += dt * 1.1;
+    }
+
+    st.camera.position.set(st.pos.x, 1.62 + Math.sin(st.walkPhase) * 0.018, st.pos.z);
+    st.camera.rotation.set(st.pitch, st.yaw, 0);
+
+    st.people.forEach(function (pp) {
+      var u = pp.group.userData;
+      pp.group.position.y = Math.sin(st.clock * 1.6 + u.phase) * 0.012;
+      if (u.head) u.head.rotation.y = Math.sin(st.clock * 0.55 + u.phase) * 0.3;
+      if (u.armL && !u.seated) u.armL.rotation.x = Math.sin(st.clock * 0.8 + u.phase) * 0.09;
+      if (u.armR && !u.seated) u.armR.rotation.x = -Math.sin(st.clock * 0.8 + u.phase) * 0.09;
+    });
+
+    if (st.labels.length && st.labelLayer) {
+      var w = st.canvas.clientWidth, h = st.canvas.clientHeight;
+      var fwd = tmpV.set(-Math.sin(st.yaw), 0, -Math.cos(st.yaw));
+      st.labels.forEach(function (L) {
+        var p = L.p.group.position;
+        var dx = p.x - st.pos.x, dz = p.z - st.pos.z;
+        var dist = Math.hypot(dx, dz);
+        var facing = (dx * fwd.x + dz * fwd.z) / (dist || 1);
+        if (dist < 5.2 && facing > 0.2) {
+          var v = L.p.group.position.clone();
+          v.y = L.p.group.userData.seated ? 1.42 : 1.78;
+          v.project(st.camera);
+          if (v.z > 1) { L.el.style.display = 'none'; return; }
+          L.el.style.display = 'block';
+          L.el.style.left = ((v.x * 0.5 + 0.5) * w).toFixed(1) + 'px';
+          L.el.style.top = ((-v.y * 0.5 + 0.5) * h).toFixed(1) + 'px';
+          L.el.style.opacity = Math.min(1, Math.max(0.25, (5.2 - dist) / 1.6)).toFixed(2);
+        } else {
+          L.el.style.display = 'none';
+        }
+      });
+    }
+
+    if (st.promptBtn) {
+      var bd = Math.hypot(st.boardPos.x - st.pos.x, st.boardPos.z - st.pos.z);
+      st.promptBtn.style.display = bd < 4.0 ? 'flex' : 'none';
+    }
+
+    st.renderer.render(st.scene, st.camera);
+  }
+
+  function resize() {
+    if (!st.el || !st.renderer) return;
+    var w = st.el.clientWidth || 360, h = st.el.clientHeight || 420;
+    st.renderer.setSize(w, h, false);
+    st.camera.aspect = w / h;
+    st.camera.updateProjectionMatrix();
+  }
+
+  var api = {
+    attach: function (el, data, onPick) {
+      st.el = el;
+      st.onPick = onPick || function () {};
+      if (!st.renderer && !init()) return false;
+
+      if (!st.canvas) {
+        st.canvas = st.renderer.domElement;
+        st.canvas.className = 'zx-canvas3d';
+        st.overlay = document.createElement('div');
+        st.overlay.className = 'zx-3d-ui';
+        st.labelLayer = document.createElement('div');
+        st.labelLayer.className = 'zx-3d-labels';
+        st.overlay.appendChild(st.labelLayer);
+
+        st.baseHint = 'اسحب عشان تبص حوالين · العصاية عشان تمشي · المس أي حد';
+        st.hintEl = document.createElement('div');
+        st.hintEl.className = 'zx-3d-hint';
+        st.hintEl.textContent = st.baseHint;
+        st.overlay.appendChild(st.hintEl);
+
+        st.joyEl = document.createElement('div');
+        st.joyEl.className = 'zx-joy';
+        st.joyKnob = document.createElement('div');
+        st.joyKnob.className = 'zx-joy-knob';
+        st.joyEl.appendChild(st.joyKnob);
+        st.overlay.appendChild(st.joyEl);
+
+        st.promptBtn = document.createElement('button');
+        st.promptBtn.type = 'button';
+        st.promptBtn.className = 'zx-3d-prompt';
+        st.promptBtn.style.display = 'none';
+        st.promptBtn.textContent = 'لوحة المهام قدامك — اضغط';
+        st.promptBtn.addEventListener('click', function () { st.onPick('board'); });
+        st.overlay.appendChild(st.promptBtn);
+      }
+
+      el.appendChild(st.canvas);
+      el.appendChild(st.overlay);
+      resize();
+      if (!st.ro && window.ResizeObserver) {
+        st.ro = new ResizeObserver(function () { resize(); });
+        st.ro.observe(el);
+      }
+      var sig = (data.people || []).map(function (p) { return p.id + p.name + p.deptIds.join('.') + (p.avail || ''); }).join('|');
+      if (sig !== st.sig) { st.sig = sig; build(data); }
+      else { updateBoard(data); }
+      st.mounted = true;
+      st.last = 0;
+      if (!st.bound) { bindInput(); st.bound = true; }
+      cancelAnimationFrame(st.raf);
+      st.raf = requestAnimationFrame(frame);
+      return true;
+    },
+    detach: function () {
+      st.mounted = false;
+      cancelAnimationFrame(st.raf);
+      if (st.canvas && st.canvas.parentNode) st.canvas.parentNode.removeChild(st.canvas);
+      if (st.overlay && st.overlay.parentNode) st.overlay.parentNode.removeChild(st.overlay);
+    },
+    reset: function () { st.pos.set(0.4, 1.62, 3.5); st.yaw = 0; st.pitch = -0.03; },
+    where: function () { return { x: st.pos.x, z: st.pos.z, yaw: st.yaw, pitch: st.pitch }; },
+    warp: function (x, z, yaw) { st.pos.x = x; st.pos.z = z; if (typeof yaw === 'number') st.yaw = yaw; }
+  };
+  return api;
+}
+
+var OFFICE3D = null;
+
+function mountOffice3D(el, data, view3d, onPick) {
+  if (!window.THREE) {
+    el.appendChild(h('div', { class: 'zx-3d-fallback' }, 'المتصفح ده مش بيشغّل WebGL، فالمقر مش هيظهر.'));
+    return { destroy: function () {} };
+  }
+  if (!OFFICE3D) OFFICE3D = createOffice3D();
+  if (!OFFICE3D) {
+    el.appendChild(h('div', { class: 'zx-3d-fallback' }, 'تعذّر تشغيل WebGL في الصفحة دي.'));
+    return { destroy: function () {} };
+  }
+  OFFICE3D.attach(el, data, onPick);
+  try { window.__zx3d = OFFICE3D; } catch (e) {}
+  return { destroy: function () { OFFICE3D.detach(); } };
+}
+
+
+'use strict';
+
+/* ==========================================================================
+   ZERO virtual office — router, views, forms
+   ========================================================================== */
+
+var ZX = {
+  state: null,
+  root: null,
+  view3d: { yaw: -0.55, pitch: 0.52, zoom: 1, sel: null, _hits: [] },
+  office: null,
+  draft: null,
+  banner: ''
+};
+
+function commit(message) {
+  ZX.state.savedAt = Date.now();
+  if (message) logEvent(message);
+  var ok = store.write(ZX.state);
+  if (!ok) ZX.banner = 'مقدرتش أحفظ آخر تغيير. جرّب تفتح الملف في المتصفح.';
+  render();
+}
+
+function go(hash) {
+  if (location.hash === hash) render();
+  else location.hash = hash;
+}
+
+function routeInfo() {
+  var raw = (location.hash || '#/office').replace(/^#/, '');
+  var parts = raw.split('/').filter(Boolean);
+  return { name: parts[0] || 'office', id: parts[1] || '' };
+}
+
+/* ---------- permissions / view-as ---------- */
+function canManage() { return ZX.state.viewAs.mode === 'owner'; }
+function isMine(id) { return ZX.state.viewAs.mode === 'member' && ZX.state.viewAs.id === id; }
+function visibleTasks() {
+  var mode = ZX.state.viewAs.mode;
+  var tasks = ZX.state.tasks;
+  if (mode === 'member' && ZX.state.viewAs.id) return tasks.filter(function (t) { return t.owner === ZX.state.viewAs.id; });
+  if (mode === 'client' && ZX.state.viewAs.id) {
+    return tasks.filter(function (t) { return t.project === ZX.state.viewAs.id && (t.status === 'review' || t.status === 'done'); });
+  }
+  return tasks;
+}
+function todayBuckets() {
+  var t0 = todayISO();
+  var open = ZX.state.tasks.filter(function (t) { return t.status !== 'done'; });
+  return {
+    late: open.filter(function (t) { return t.due && t.due < t0; }),
+    today: open.filter(function (t) { return t.due === t0; }),
+    decide: open.filter(function (t) { return t.status === 'review'; })
+  };
+}
+function projects() {
+  var out = [];
+  ZX.state.tasks.forEach(function (t) { if (t.project && out.indexOf(t.project) < 0) out.push(t.project); });
+  return out;
+}
+
+/* ---------- shared bits ---------- */
+function statusBadge(st) {
+  var s = ZX_STATUS[st] || ZX_STATUS.new;
+  return h('span', { class: 'zx-badge', style: { color: s.color, borderColor: s.color + '66' } }, s.label);
+}
+function dueBadge(task) {
+  var d = dueLabel(task);
+  return h('span', { class: 'zx-badge ' + (d.tone || '') }, d.text);
+}
+function kindBadge(p) {
+  if (p.kind === 'ai') return h('span', { class: 'zx-badge is-ai' }, 'مساعد AI');
+  if (p.kind === 'real') return h('span', { class: 'zx-badge is-real' }, 'حساب حقيقي');
+  return h('span', { class: 'zx-badge is-demo' }, 'شخصية تجريبية');
+}
+function field(label, input, hint) {
+  return h('div', { class: 'zx-field' },
+    h('label', null, label),
+    input,
+    hint ? h('div', { class: 'zx-dim', style: { marginTop: '4px' } }, hint) : null
+  );
+}
+function input(props) { return h('input', Object.assign({ class: 'zx-input' }, props)); }
+function textarea(props) { return h('textarea', Object.assign({ class: 'zx-textarea' }, props)); }
+function select(props, options) {
+  var el = h('select', Object.assign({ class: 'zx-select' }, props));
+  options.forEach(function (o) { el.appendChild(h('option', { value: o.value, selected: o.selected ? true : null }, o.label)); });
+  return el;
+}
+function personRow(p, extra) {
+  return h('button', { class: 'zx-item', type: 'button', onclick: function () { go('#/p/' + p.id); } },
+    avatarFor(p),
+    h('div', { class: 'zx-grow' },
+      h('div', { class: 'zx-strong zx-ellipsis' }, p.name),
+      h('div', { class: 'zx-dim zx-ellipsis' }, [p.role, personDepts(p).map(function (d) { return d.name; }).join(' · ')].filter(Boolean).join(' — '))
+    ),
+    extra || null,
+    h('span', { class: 'zx-chev' }, '‹')
+  );
+}
+function taskCard(t, opts) {
+  opts = opts || {};
+  var owner = person(t.owner);
+  var d = dueLabel(t);
+  var card = h('div', { class: 'zx-task' + (d.tone === 'is-late' ? ' is-late' : '') },
+    h('div', { class: 'zx-task-top' },
+      statusBadge(t.status),
+      t.needsOwner ? h('span', { class: 'zx-badge is-late' }, 'قرارك') : null,
+      h('span', { class: 'zx-grow' }),
+      d.tone ? h('span', { class: 'zx-badge ' + d.tone }, d.text) : h('span', { class: 'zx-dim' }, d.text)
+    ),
+    h('button', {
+      class: 'zx-task-title', type: 'button',
+      style: { background: 'none', border: 0, padding: 0, textAlign: 'right', color: 'inherit', display: 'block', width: '100%' },
+      onclick: function () { go('#/t/' + t.id); }
+    }, t.title),
+    h('div', { class: 'zx-task-meta' },
+      owner ? avatarFor(owner) : null,
+      h('span', null, owner ? owner.name : 'غير مسند'),
+      h('span', null, '·'),
+      h('span', { class: 'zx-ellipsis' }, t.project || 'بدون مشروع'),
+      t.output ? h('span', null, '· ' + t.output) : null
+    ),
+    opts.statuses === false ? null : statusStrip(t)
+  );
+  return card;
+}
+function statusStrip(t) {
+  return h('div', { class: 'zx-statuses' }, ZX_STATUS_ORDER.map(function (st) {
+    return h('button', {
+      type: 'button',
+      'data-t': 'status-' + st,
+      class: (t.status === st ? 'is-on' : '') + (st === 'review' ? ' is-review' : ''),
+      onclick: function (ev) { ev.stopPropagation(); setStatus(t.id, st); }
+    }, ZX_STATUS[st].label);
+  }));
+}
+function setStatus(id, st) {
+  var t = task(id);
+  if (!t || t.status === st) return;
+  var prev = t.status;
+  t.status = st;
+  t.updated = Date.now();
+  if (st !== 'review') t.needsOwner = false;
+  commit('«' + t.title + '» اتنقلت من ' + ZX_STATUS[prev].label + ' لـ ' + ZX_STATUS[st].label);
+}
+
+/* ---------- app shell ---------- */
+function render() {
+  var root = ZX.root;
+  if (ZX.office) { ZX.office.destroy(); ZX.office = null; }
+  root.textContent = '';
+  var info = routeInfo();
+  var b = todayBuckets();
+
+  var tabs = [
+    { id: 'office', label: 'المقر' },
+    { id: 'board', label: 'اللوحة', count: ZX.state.tasks.filter(function (t) { return t.status !== 'done'; }).length },
+    { id: 'today', label: 'اليوم', count: b.late.length + b.today.length },
+    { id: 'team', label: 'الفريق' },
+    { id: 'leads', label: 'العملاء', hide: !ZX.state.settings.leads },
+    { id: 'settings', label: 'الإعدادات', hide: !canManage() }
+  ].filter(function (t) { return !t.hide; });
+
+  var activeTab = { p: 'team', t: 'board', d: 'office', 'new-person': 'team', 'new-task': 'board' }[info.name] || info.name;
+
+  var bar = h('div', { class: 'zx-top' },
+    h('div', { class: 'zx-brand' },
+      h('b', null, ZX.state.name.slice(0, 3), h('i', null, ZX.state.name.slice(3))),
+      h('span', null, ZX.state.tagline)
+    ),
+    h('div', { class: 'zx-top-right' },
+      ZX.state.viewAs.mode !== 'owner' ? h('button', {
+        class: 'zx-pill is-warn', type: 'button', title: 'رجوع لعرض المالك',
+        onclick: function () { ZX.state.viewAs = { mode: 'owner', id: '' }; commit(); }
+      }, ZX.state.viewAs.mode === 'member' ? 'عرض عضو' : 'عرض عميل') : null,
+      h('span', { class: 'zx-pill ' + (store.mode === 'local' ? 'is-on' : '') }, store.mode === 'local' ? 'محفوظ' : (store.mode === 'host' ? 'عارض' : 'بدون حفظ'))
+    )
+  );
+
+  var tabbar = h('div', { class: 'zx-tabs', role: 'tablist' }, tabs.map(function (t) {
+    return h('button', {
+      class: 'zx-tab' + (activeTab === t.id ? ' is-on' : ''),
+      type: 'button', role: 'tab', 'data-t': 'tab-' + t.id,
+      'aria-selected': activeTab === t.id ? 'true' : 'false',
+      onclick: function () { go('#/' + t.id); }
+    }, t.label, t.count ? h('span', { class: 'zx-count' }, String(t.count)) : null);
+  }));
+
+  var body = h('div', { class: 'zx-view' });
+  root.appendChild(bar);
+  root.appendChild(tabbar);
+
+  if (store.mode !== 'local') {
+    root.appendChild(h('div', { class: 'zx-banner' },
+      store.mode === 'host'
+        ? 'العارض ده مش بيحفظ. افتح الملف في المتصفح عشان بياناتك تتحفظ فعلًا.'
+        : 'الحفظ التلقائي مش متاح في المكان ده. التغييرات هتضيع لما تقفل.'
+    ));
+  }
+  if (ZX.banner) {
+    root.appendChild(h('div', { class: 'zx-banner' }, ZX.banner));
+  }
+  root.appendChild(body);
+
+  var view = { p: PersonView, t: TaskView, d: DeptView, 'new-person': NewPersonView, 'new-task': NewTaskView }[info.name] || null;
+  if (view) body.appendChild(view(info.id));
+  else if (info.name === 'board') body.appendChild(BoardView());
+  else if (info.name === 'team') body.appendChild(TeamView());
+  else if (info.name === 'today') body.appendChild(TodayView());
+  else if (info.name === 'leads') body.appendChild(LeadsView());
+  else if (info.name === 'settings') body.appendChild(SettingsView());
+  else body.appendChild(OfficeView());
+
+  root.appendChild(h('div', { class: 'zx-foot' },
+    store.label() + ' · ' + (store.mode === 'local' ? 'البيانات على جهازك بس' : 'مش محفوظ على سيرفر') + ' · بيانات تجريبية معلّمة وقابلة للحذف'
+  ));
+}
+
+/* ---------- office ---------- */
+function OfficeView() {
+  var wrap = h('div', null);
+  var b = todayBuckets();
+  wrap.appendChild(h('div', { class: 'zx-h2' }, ZX.state.officeName, h('span', { class: 'zx-sub' }, 'اضغط على أي شخص أو قسم')));
+  var stage = h('div');
+  wrap.appendChild(stage);
+
+  var summary = h('div', { class: 'zx-card' },
+    h('div', { class: 'zx-row' },
+      h('div', { class: 'zx-grow' },
+        h('div', { class: 'zx-strong' }, b.late.length ? 'فيه ' + b.late.length + ' مهمة متأخرة' : 'مفيش متأخر'),
+        h('div', { class: 'zx-dim' }, b.today.length + ' مطلوب النهاردة · ' + b.decide.length + ' مستني قرارك')
+      ),
+      h('button', { class: 'zx-btn is-sm', type: 'button', onclick: function () { go('#/today'); } }, 'لوحة اليوم')
+    )
+  );
+  wrap.appendChild(summary);
+
+  var map = h('div', { class: 'zx-map' });
+  ZX.state.depts.forEach(function (d) {
+    map.appendChild(h('button', {
+      class: 'zx-map-item', type: 'button',
+      onclick: function () { go('#/d/' + d.id); }
+    }, h('span', { class: 'zx-dot', style: { background: d.color } }),
+      h('span', null, d.name),
+      h('span', { class: 'zx-dim' }, String(deptPeople(d.id).length))
+    ));
+  });
+  wrap.appendChild(map);
+
+  var people = h('div', { class: 'zx-list' });
+  ZX.state.people.forEach(function (p) { people.appendChild(personRow(p, openTasksOf(p.id).length ? h('span', { class: 'zx-badge' }, openTasksOf(p.id).length + ' مهمة') : null)); });
+  wrap.appendChild(h('div', { class: 'zx-h2', style: { marginTop: '14px' } }, 'الأشخاص', h('span', { class: 'zx-sub' }, ZX.state.people.length + ' في المقر')));
+  wrap.appendChild(people);
+
+  setTimeout(function () {
+    ZX.office = mountOffice3D(stage, ZX.state, ZX.view3d, function (kind, id) {
+      if (kind === 'person') go('#/p/' + id);
+      else if (kind === 'dept') go('#/d/' + id);
+      else if (kind === 'board') go('#/board');
+      else if (kind === 'room') go('#/today');
+      else if (kind === 'reception') go('#/leads');
+    });
+  }, 0);
+  return wrap;
+}
+
+/* ---------- board ---------- */
+var boardFilter = 'all';
+function BoardView() {
+  var wrap = h('div');
+  wrap.appendChild(h('div', { class: 'zx-h2' }, 'لوحة المهام', h('span', { class: 'zx-sub' }, visibleTasks().length + ' مهمة')));
+  if (canManage()) {
+    wrap.appendChild(h('div', { class: 'zx-actions', style: { marginTop: 0, marginBottom: '10px' } },
+      h('button', { class: 'zx-btn is-primary', type: 'button', 'data-t': 'add-task', onclick: function () { go('#/new-task'); } }, '+ مهمة جديدة')
+    ));
+  }
+
+  var chips = h('div', { class: 'zx-chips', style: { marginBottom: '10px' } },
+    h('button', {
+      class: 'zx-chip' + (boardFilter === 'all' ? ' is-on' : ''), type: 'button',
+      onclick: function () { boardFilter = 'all'; render(); }
+    }, 'الكل')
+  );
+  ZX.state.people.forEach(function (p) {
+    chips.appendChild(h('button', {
+      class: 'zx-chip' + (boardFilter === p.id ? ' is-on' : ''), type: 'button',
+      onclick: function () { boardFilter = p.id; render(); }
+    }, p.name));
+  });
+  wrap.appendChild(chips);
+
+  var tasks = visibleTasks().filter(function (t) { return boardFilter === 'all' || t.owner === boardFilter; });
+  var board = h('div', { class: 'zx-board' });
+  ZX_STATUS_ORDER.forEach(function (st) {
+    var col = h('div', { class: 'zx-col' });
+    var list = tasks.filter(function (t) { return t.status === st; });
+    col.appendChild(h('div', { class: 'zx-col-head' },
+      h('span', { class: 'zx-dot', style: { background: ZX_STATUS[st].color } }),
+      h('b', null, ZX_STATUS[st].label),
+      h('span', { class: 'zx-count' }, String(list.length))
+    ));
+    if (!list.length) col.appendChild(h('div', { class: 'zx-empty' }, 'مفيش مهام هنا'));
+    list.sort(function (a, b) { return (a.due || '9999') < (b.due || '9999') ? -1 : 1; }).forEach(function (t) {
+      col.appendChild(taskCard(t, { statuses: canManage() && ZX.state.viewAs.mode === 'owner' }));
+    });
+    board.appendChild(col);
+  });
+  wrap.appendChild(board);
+  return wrap;
+}
+
+/* ---------- task detail ---------- */
+function TaskView(id) {
+  var t = task(id);
+  if (!t) return h('div', { class: 'zx-empty' }, 'المهمة مش موجودة');
+  var wrap = h('div');
+  var owner = person(t.owner);
+  wrap.appendChild(h('div', { class: 'zx-h2' }, 'تفاصيل المهمة'));
+  wrap.appendChild(h('div', { class: 'zx-card' },
+    h('div', { class: 'zx-row' }, statusBadge(t.status), t.needsOwner ? h('span', { class: 'zx-badge is-late' }, 'مستني قرارك') : null, h('span', { class: 'zx-grow' }), dueBadge(t)),
+    h('div', { class: 'zx-strong', style: { fontSize: '17px', margin: '8px 0' } }, t.title),
+    h('div', { class: 'zx-muted' }, 'المشروع: ' + (t.project || 'بدون مشروع')),
+    h('div', { class: 'zx-muted' }, 'المخرج المطلوب: ' + (t.output || 'مش محدد')),
+    h('div', { class: 'zx-muted' }, 'المسؤول: ' + (owner ? owner.name : 'غير مسند')),
+    h('div', { class: 'zx-dim', style: { marginTop: '6px' } }, 'آخر تحديث: ' + fmtStamp(t.updated))
+  ));
+
+  if (canManage()) {
+    wrap.appendChild(h('div', { class: 'zx-card' },
+      h('div', { class: 'zx-dim', style: { marginBottom: '8px' } }, 'الحالة'),
+      statusStrip(t)
+    ));
+  }
+
+  /* handoff history */
+  if (t.handoffs && t.handoffs.length) {
+    wrap.appendChild(h('div', { class: 'zx-h2' }, 'سجل التسليم'));
+    t.handoffs.slice().reverse().forEach(function (ho) {
+      wrap.appendChild(h('div', { class: 'zx-handoff' },
+        h('div', { class: 'zx-strong' }, personName(ho.from) + ' سلّم لـ ' + personName(ho.to)),
+        h('div', { class: 'zx-muted' }, 'اتسلّم: ' + (ho.delivered || '—')),
+        h('div', { class: 'zx-dim' }, 'الخطوة الجاية على: ' + personName(ho.next) + ' · ' + fmtStamp(ho.at))
+      ));
+    });
+  }
+
+  if (canManage() && ZX.state.viewAs.mode === 'owner') {
+    var draft = ZX.draft && ZX.draft.taskId === id ? ZX.draft : { taskId: id, title: t.title, project: t.project || '', due: t.due || '', output: t.output || '', owner: t.owner, delivered: '', next: t.owner };
+    ZX.draft = draft;
+    var nameIn = input({ value: draft.title, 'data-t': 'edit-title', oninput: function (e) { draft.title = e.target.value; } });
+    var projectIn = input({ value: draft.project, list: 'zx-projects', oninput: function (e) { draft.project = e.target.value; } });
+    var dl = h('datalist', { id: 'zx-projects' }, projects().map(function (p) { return h('option', { value: p }); }));
+    var dueIn = input({ type: 'date', value: draft.due, oninput: function (e) { draft.due = e.target.value; } });
+    var outIn = input({ value: draft.output, oninput: function (e) { draft.output = e.target.value; } });
+    var ownerSel = select({ 'data-t': 'edit-owner', onchange: function (e) { draft.owner = e.target.value; } },
+      ZX.state.people.map(function (p) { return { value: p.id, label: p.name, selected: p.id === draft.owner }; }));
+
+    wrap.appendChild(h('div', { class: 'zx-h2', style: { marginTop: '14px' } }, 'تعديل'));
+    wrap.appendChild(h('div', { class: 'zx-card' },
+      field('عنوان المهمة', nameIn),
+      field('المشروع', projectIn),
+      dl,
+      field('الموعد', dueIn),
+      field('المخرج المطلوب', outIn),
+      field('المسؤول', ownerSel),
+      h('div', { class: 'zx-actions' },
+        h('button', {
+          class: 'zx-btn is-primary', type: 'button', 'data-t': 'save-task',
+          onclick: function () {
+            var newOwner = draft.owner;
+            var moved = newOwner !== t.owner;
+            t.title = draft.title.trim() || t.title;
+            t.project = draft.project.trim();
+            t.due = draft.due;
+            t.output = draft.output.trim();
+            if (moved) {
+              t.handoffs.push({ from: t.owner, to: newOwner, at: Date.now(), delivered: draft.delivered || 'نقل مسؤولية', next: draft.next || newOwner });
+              t.owner = newOwner;
+              commit('«' + t.title + '» اتحوّلت لـ ' + personName(newOwner));
+            } else {
+              commit('«' + t.title + '» اتعدّلت');
+            }
+            go('#/t/' + t.id);
+          }
+        }, 'حفظ التعديلات'),
+        h('button', { class: 'zx-btn is-danger', type: 'button', onclick: function () { deleteTask(t.id); } }, 'حذف المهمة')
+      )
+    ));
+
+    /* handoff */
+    if (ZX.state.people.length > 1) {
+      var ho = { to: '', delivered: '', next: '' };
+      wrap.appendChild(h('div', { class: 'zx-h2', style: { marginTop: '14px' } }, 'تسليم لقسم تاني'));
+      wrap.appendChild(h('div', { class: 'zx-card' },
+        h('div', { class: 'zx-dim', style: { marginBottom: '8px' } }, 'لما المهمة تروح لمسؤول تاني، بنسجّل مين سلّم، إيه اللي اتسلّم، ومين عليه الخطوة الجاية.'),
+        field('المسؤول الجديد', select({ onchange: function (e) { ho.to = e.target.value; } }, [{ value: '', label: 'اختر...' }].concat(ZX.state.people.filter(function (p) { return p.id !== t.owner; }).map(function (p) { return { value: p.id, label: p.name }; })))),
+        field('اتسلّم إيه؟', textarea({ placeholder: 'مثال: ملف التصميم + ملاحظات العميل', oninput: function (e) { ho.delivered = e.target.value; } })),
+        field('الخطوة الجاية على مين؟', select({ onchange: function (e) { ho.next = e.target.value; } }, ZX.state.people.map(function (p) { return { value: p.id, label: p.name, selected: p.id === t.owner }; }))),
+        h('div', { class: 'zx-actions' },
+          h('button', {
+            class: 'zx-btn', type: 'button',
+            onclick: function () {
+              if (!ho.to) { ZX.banner = 'اختار المسؤول الجديد الأول.'; render(); return; }
+              t.handoffs.push({ from: t.owner, to: ho.to, at: Date.now(), delivered: ho.delivered.trim() || '—', next: ho.next || ho.to });
+              var from = t.owner;
+              t.owner = ho.to;
+              t.updated = Date.now();
+              commit('«' + t.title + '» اتسلّمت من ' + personName(from) + ' لـ ' + personName(ho.to));
+            }
+          }, 'سجّل التسليم')
+        )
+      ));
+    }
+  }
+  return wrap;
+}
+
+function deleteTask(id) {
+  var t = task(id);
+  if (!t) return;
+  ZX.state.tasks = ZX.state.tasks.filter(function (x) { return x.id !== id; });
+  commit('اتحذفت مهمة: ' + t.title);
+  go('#/board');
+}
+
+/* ---------- new task ---------- */
+function NewTaskView() {
+  var draft = ZX.draft && ZX.draft.kind === 'new-task' ? ZX.draft : { kind: 'new-task', title: '', project: projects()[0] || '', due: todayISO(), output: '', owner: ZX.state.people[0] ? ZX.state.people[0].id : '' };
+  ZX.draft = draft;
+  var wrap = h('div');
+  wrap.appendChild(h('div', { class: 'zx-h2' }, 'مهمة جديدة'));
+  wrap.appendChild(h('div', { class: 'zx-card' },
+    field('عنوان المهمة', input({ 'data-t': 'new-title', value: draft.title, placeholder: 'مثال: تجهيز عرض العميل', oninput: function (e) { draft.title = e.target.value; } })),
+    field('المشروع', input({ 'data-t': 'new-project', value: draft.project, oninput: function (e) { draft.project = e.target.value; } })),
+    field('المسؤول', select({ 'data-t': 'new-owner', onchange: function (e) { draft.owner = e.target.value; } },
+      ZX.state.people.map(function (p) { return { value: p.id, label: p.name, selected: p.id === draft.owner }; }))),
+    field('الموعد', input({ type: 'date', value: draft.due, oninput: function (e) { draft.due = e.target.value; } })),
+    field('المخرج المطلوب', input({ 'data-t': 'new-output', value: draft.output, placeholder: 'مثال: ملف نهائي أو لينك', oninput: function (e) { draft.output = e.target.value; } })),
+    h('div', { class: 'zx-actions' },
+      h('button', {
+        class: 'zx-btn is-primary', type: 'button', 'data-t': 'create-task',
+        onclick: function () {
+          if (!draft.title.trim()) { ZX.banner = 'اكتب عنوان المهمة الأول.'; render(); return; }
+          var t = {
+            id: uid('t-'), title: draft.title.trim(), project: draft.project.trim(), owner: draft.owner,
+            due: draft.due, status: 'new', output: draft.output.trim(), created: Date.now(), updated: Date.now(), handoffs: []
+          };
+          ZX.state.tasks.push(t);
+          ZX.draft = null;
+          commit('مهمة جديدة: «' + t.title + '» على ' + personName(t.owner));
+          go('#/t/' + t.id);
+        }
+      }, 'إضافة المهمة'),
+      h('button', { class: 'zx-btn is-ghost', type: 'button', onclick: function () { ZX.draft = null; go('#/board'); } }, 'إلغاء')
+    )
+  ));
+  return wrap;
+}
+
+/* ---------- team ---------- */
+function TeamView() {
+  var wrap = h('div');
+  wrap.appendChild(h('div', { class: 'zx-h2' }, 'الفريق', h('span', { class: 'zx-sub' }, ZX.state.people.length + ' شخص')));
+  if (canManage()) {
+    wrap.appendChild(h('div', { class: 'zx-actions', style: { marginTop: 0, marginBottom: '10px' } },
+      h('button', { class: 'zx-btn is-primary', type: 'button', 'data-t': 'add-person', onclick: function () { go('#/new-person'); } }, '+ إضافة عضو')
+    ));
+  }
+  var list = h('div', { class: 'zx-list' });
+  ZX.state.people.forEach(function (p) {
+    var open = openTasksOf(p.id).length;
+    list.appendChild(personRow(p, h('span', { class: 'zx-badge' + (open ? '' : ' is-real') }, open ? open + ' مفتوحة' : 'فاضي')));
+  });
+  wrap.appendChild(list);
+  wrap.appendChild(h('div', { class: 'zx-dim', style: { marginTop: '10px' } },
+    'كل شخص بيقدر يمسك أكتر من دور. الشخصيات التجريبية معلّمة وبتتحذف من الإعدادات.'));
+  return wrap;
+}
+
+/* ---------- person ---------- */
+function PersonView(id) {
+  var p = person(id);
+  if (!p) return h('div', { class: 'zx-empty' }, 'الشخص مش موجود');
+  var wrap = h('div');
+  var mine = tasksOf(p.id);
+  wrap.appendChild(h('div', { class: 'zx-card' },
+    h('div', { class: 'zx-row' },
+      avatarFor(p),
+      h('div', { class: 'zx-grow' },
+        h('div', { class: 'zx-strong', style: { fontSize: '17px' } }, p.name),
+        h('div', { class: 'zx-dim' }, p.role || 'بدون مسمى')
+      ),
+      kindBadge(p)
+    ),
+    h('div', { class: 'zx-chips', style: { marginTop: '10px' } },
+      personDepts(p).map(function (d) { return h('span', { class: 'zx-badge', style: { color: d.color, borderColor: d.color + '66' } }, d.name); })
+    ),
+    h('div', { class: 'zx-row', style: { marginTop: '10px' } },
+      h('span', { class: 'zx-dim' }, 'التوفر (يدوي)'),
+      h('span', { class: 'zx-grow' }),
+      h('div', { class: 'zx-chips' }, ['متاح', 'مشغول', 'بعيد'].map(function (a) {
+        return h('button', {
+          class: 'zx-chip' + (p.avail === a ? ' is-on' : ''), type: 'button',
+          onclick: function () { p.avail = a; p.lastUpdate = { at: Date.now(), text: 'حدّد حالته: ' + a }; commit(p.name + ' بقى ' + a); }
+        }, a);
+      }))
+    ),
+    p.lastUpdate ? h('div', { class: 'zx-dim', style: { marginTop: '8px' } }, 'آخر تحديث: ' + p.lastUpdate.text + ' · ' + fmtStamp(p.lastUpdate.at)) : null
+  ));
+
+  if (p.resp && p.resp.length) {
+    wrap.appendChild(h('div', { class: 'zx-h2' }, 'المسؤوليات'));
+    wrap.appendChild(h('ul', { class: 'zx-log' }, p.resp.map(function (r) { return h('li', null, r); })));
+  }
+
+  wrap.appendChild(h('div', { class: 'zx-h2', style: { marginTop: '12px' } }, 'المهام الحالية', h('span', { class: 'zx-sub' }, mine.length + ' مهمة')));
+  if (!mine.length) wrap.appendChild(h('div', { class: 'zx-empty' }, 'مفيش مهام مسندة ليه'));
+  else {
+    var box = h('div');
+    mine.forEach(function (t) { box.appendChild(taskCard(t, { statuses: canManage() && ZX.state.viewAs.mode === 'owner' })); });
+    wrap.appendChild(box);
+  }
+  if (canManage()) {
+    wrap.appendChild(h('div', { class: 'zx-actions' },
+      h('button', { class: 'zx-btn', type: 'button', onclick: function () { ZX.draft = { kind: 'new-task', title: '', project: projects()[0] || '', due: todayISO(), output: '', owner: p.id }; go('#/new-task'); } }, '+ مهمة لـ ' + p.name)
+    ));
+
+    var draft = ZX.draft && ZX.draft.kind === 'edit-person' && ZX.draft.id === p.id ? ZX.draft : null;
+    if (!draft) {
+      draft = { kind: 'edit-person', id: p.id, name: p.name, role: p.role, deptIds: (p.deptIds || []).slice(), color: p.color || '#35e39b', resp: (p.resp || []).join('\n') };
+    }
+    ZX.draft = draft;
+    wrap.appendChild(h('div', { class: 'zx-h2', style: { marginTop: '16px' } }, 'تعديل البيانات'));
+    wrap.appendChild(h('div', { class: 'zx-card' },
+      field('الاسم', input({ value: draft.name, oninput: function (e) { draft.name = e.target.value; } })),
+      field('المسمى / الدور', input({ value: draft.role, oninput: function (e) { draft.role = e.target.value; } })),
+      field('الأقسام (يمكن أكتر من قسم)', h('div', { class: 'zx-chips' }, ZX.state.depts.map(function (d) {
+        var on = draft.deptIds.indexOf(d.id) >= 0;
+        return h('button', {
+          class: 'zx-chip' + (on ? ' is-on' : ''), type: 'button',
+          onclick: function () {
+            if (on) draft.deptIds = draft.deptIds.filter(function (x) { return x !== d.id; });
+            else draft.deptIds.push(d.id);
+            render();
+          }
+        }, d.name);
+      }))),
+      field('المسؤوليات (سطر لكل واحدة)', textarea({ value: draft.resp, oninput: function (e) { draft.resp = e.target.value; } })),
+      h('div', { class: 'zx-actions' },
+        h('button', {
+          class: 'zx-btn is-primary', type: 'button', 'data-t': 'save-person',
+          onclick: function () {
+            p.name = draft.name.trim() || p.name;
+            p.role = draft.role.trim();
+            p.deptIds = draft.deptIds.slice();
+            p.resp = draft.resp.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+            p.lastUpdate = { at: Date.now(), text: 'اتعدّلت بياناته' };
+            ZX.draft = null;
+            commit('اتعدّلت بيانات ' + p.name);
+            go('#/p/' + p.id);
+          }
+        }, 'حفظ'),
+        p.owner ? null : h('button', {
+          class: 'zx-btn is-danger', type: 'button',
+          onclick: function () {
+            if (!p.demo) { ZX.banner = 'الشخص ده مش تجريبي. امسح مهامه الأول أو أكّد الحذف من الإعدادات.'; render(); return; }
+            ZX.state.tasks.forEach(function (t) { if (t.owner === p.id) t.owner = ZX.state.people.filter(function (x) { return x.id !== p.id; })[0].id; });
+            ZX.state.people = ZX.state.people.filter(function (x) { return x.id !== p.id; });
+            commit('اتحذف ' + p.name + ' (شخصية تجريبية)');
+            go('#/team');
+          }
+        }, 'حذف')
+      )
+    ));
+  }
+  return wrap;
+}
+
+/* ---------- new person ---------- */
+function NewPersonView() {
+  var draft = ZX.draft && ZX.draft.kind === 'new-person' ? ZX.draft : { kind: 'new-person', name: '', role: '', deptIds: [], resp: '' };
+  ZX.draft = draft;
+  var wrap = h('div');
+  wrap.appendChild(h('div', { class: 'zx-h2' }, 'عضو جديد'));
+  wrap.appendChild(h('div', { class: 'zx-card' },
+    field('الاسم', input({ 'data-t': 'new-person-name', value: draft.name, placeholder: 'اسم الشخص', oninput: function (e) { draft.name = e.target.value; } })),
+    field('المسمى / الدور', input({ 'data-t': 'new-person-role', value: draft.role, placeholder: 'مثال: تشغيل', oninput: function (e) { draft.role = e.target.value; } })),
+    field('الأقسام', h('div', { class: 'zx-chips' }, ZX.state.depts.map(function (d) {
+      var on = draft.deptIds.indexOf(d.id) >= 0;
+      return h('button', {
+        class: 'zx-chip' + (on ? ' is-on' : ''), type: 'button', 'data-t': 'dept-' + d.id,
+        onclick: function () {
+          if (on) draft.deptIds = draft.deptIds.filter(function (x) { return x !== d.id; });
+          else draft.deptIds.push(d.id);
+          render();
+        }
+      }, d.name);
+    }))),
+    field('المسؤوليات (اختياري، سطر لكل واحدة)', textarea({ value: draft.resp, oninput: function (e) { draft.resp = e.target.value; } })),
+    h('div', { class: 'zx-actions' },
+      h('button', {
+        class: 'zx-btn is-primary', type: 'button', 'data-t': 'create-person',
+        onclick: function () {
+          if (!draft.name.trim()) { ZX.banner = 'اكتب اسم الشخص الأول.'; render(); return; }
+          var colors = ['#35e39b', '#4bb4ff', '#ffb020', '#ff7ad9', '#7c6cff', '#ff5c6c'];
+          var p = {
+            id: uid('p-'), name: draft.name.trim(), role: draft.role.trim(), deptIds: draft.deptIds.slice(),
+            kind: 'real', avail: 'متاح', color: colors[ZX.state.people.length % colors.length],
+            resp: draft.resp.split('\n').map(function (s) { return s.trim(); }).filter(Boolean),
+            lastUpdate: { at: Date.now(), text: 'اتضاف للمقر' }
+          };
+          ZX.state.people.push(p);
+          ZX.draft = null;
+          commit('عضو جديد: ' + p.name);
+          go('#/p/' + p.id);
+        }
+      }, 'إضافة العضو'),
+      h('button', { class: 'zx-btn is-ghost', type: 'button', onclick: function () { ZX.draft = null; go('#/team'); } }, 'إلغاء')
+    )
+  ));
+  return wrap;
+}
+
+/* ---------- department ---------- */
+function DeptView(id) {
+  var d = dept(id);
+  if (!d) return h('div', { class: 'zx-empty' }, 'القسم مش موجود');
+  var wrap = h('div');
+  var people = deptPeople(id);
+  var tasks = ZX.state.tasks.filter(function (t) {
+    var p = person(t.owner);
+    return p && (p.deptIds || []).indexOf(id) >= 0;
+  });
+  wrap.appendChild(h('div', { class: 'zx-card' },
+    h('div', { class: 'zx-row' },
+      h('span', { class: 'zx-dot', style: { background: d.color, width: '14px', height: '14px' } }),
+      h('div', { class: 'zx-grow' }, h('div', { class: 'zx-strong', style: { fontSize: '17px' } }, d.name),
+        h('div', { class: 'zx-dim' }, people.length + ' شخص · ' + tasks.filter(function (t) { return t.status !== 'done'; }).length + ' مهمة مفتوحة'))
+    )
+  ));
+  wrap.appendChild(h('div', { class: 'zx-h2' }, 'الفريق'));
+  if (!people.length) wrap.appendChild(h('div', { class: 'zx-empty' }, 'مفيش حد في القسم ده'));
+  else {
+    var list = h('div', { class: 'zx-list' });
+    people.forEach(function (p) { list.appendChild(personRow(p, null)); });
+    wrap.appendChild(list);
+  }
+  wrap.appendChild(h('div', { class: 'zx-h2', style: { marginTop: '14px' } }, 'المهام'));
+  if (!tasks.length) wrap.appendChild(h('div', { class: 'zx-empty' }, 'مفيش مهام'));
+  else tasks.forEach(function (t) { wrap.appendChild(taskCard(t, { statuses: canManage() && ZX.state.viewAs.mode === 'owner' })); });
+  return wrap;
+}
+
+/* ---------- today ---------- */
+function TodayView() {
+  var b = todayBuckets();
+  var wrap = h('div');
+  wrap.appendChild(h('div', { class: 'zx-h2' }, 'لوحة اليوم', h('span', { class: 'zx-sub' }, fmtDayFull(todayISO()))));
+  function section(title, tone, list, empty) {
+    wrap.appendChild(h('div', { class: 'zx-h2', style: { marginTop: '14px' } }, title, h('span', { class: 'zx-sub' }, String(list.length))));
+    if (!list.length) { wrap.appendChild(h('div', { class: 'zx-empty' }, empty)); return; }
+    list.forEach(function (t) { wrap.appendChild(taskCard(t, { statuses: canManage() && ZX.state.viewAs.mode === 'owner' })); });
+  }
+  section('متأخر', 'late', b.late, 'مفيش حاجة متأخرة');
+  section('مطلوب النهاردة', 'today', b.today, 'مفيش حاجة مستحقة النهاردة');
+  section('مستني قرارك', 'decide', b.decide, 'مفيش حاجة بانتظار قرارك');
+
+  if (ZX.state.log.length) {
+    wrap.appendChild(h('div', { class: 'zx-h2', style: { marginTop: '16px' } }, 'آخر الحركة'));
+    wrap.appendChild(h('ul', { class: 'zx-log' }, ZX.state.log.slice(0, 8).map(function (l) {
+      return h('li', null, l.text, h('time', null, fmtStamp(l.at)));
+    })));
+  }
+  return wrap;
+}
+
+/* ---------- leads ---------- */
+var LEAD_STAGES = ['جديد', 'تواصل', 'عرض', 'تفاوض', 'اتفاق'];
+function LeadsView() {
+  var wrap = h('div');
+  wrap.appendChild(h('div', { class: 'zx-h2' }, 'العملاء المحتملون', h('span', { class: 'zx-sub' }, ZX.state.leads.length + ' عميل')));
+  if (!ZX.state.leads.length) wrap.appendChild(h('div', { class: 'zx-empty' }, 'مفيش عملاء لسه'));
+  ZX.state.leads.forEach(function (l) {
+    var late = l.nextAt && l.nextAt < todayISO();
+    wrap.appendChild(h('div', { class: 'zx-card' },
+      h('div', { class: 'zx-row' },
+        h('div', { class: 'zx-grow' }, h('div', { class: 'zx-strong' }, l.name), h('div', { class: 'zx-dim' }, 'آخر تواصل: ' + (l.lastChannel || '—') + ' · ' + fmtDay(l.lastAt))),
+        late ? h('span', { class: 'zx-badge is-late' }, 'متأخر') : null
+      ),
+      h('div', { class: 'zx-chips', style: { margin: '10px 0' } }, LEAD_STAGES.map(function (s) {
+        return h('button', {
+          class: 'zx-chip' + (l.stage === s ? ' is-on' : ''), type: 'button',
+          onclick: function () { l.stage = s; l.lastAt = todayISO(); commit(l.name + ' بقى في مرحلة ' + s); }
+        }, s);
+      })),
+      h('div', { class: 'zx-muted' }, 'الإجراء الجاي: ' + (l.next || 'مش محدد') + (l.nextAt ? ' · ' + fmtDay(l.nextAt) : '')),
+      canManage() ? h('div', { class: 'zx-actions' },
+        h('button', {
+          class: 'zx-btn is-sm', type: 'button',
+          onclick: function () {
+            var v = window.prompt ? null : null;
+            l.nextAt = addDays(todayISO(), 3);
+            l.lastAt = todayISO();
+            commit('اتأجّل الإجراء الجاي لـ ' + l.name + ' ٣ أيام');
+          }
+        }, 'تأجيل ٣ أيام')
+      ) : null
+    ));
+  });
+  if (canManage()) {
+    var d = { name: '' };
+    wrap.appendChild(h('div', { class: 'zx-card' },
+      field('إضافة عميل محتمل', input({ 'data-t': 'lead-name', placeholder: 'الاسم', oninput: function (e) { d.name = e.target.value; } })),
+      h('button', {
+        class: 'zx-btn', type: 'button',
+        onclick: function () {
+          if (!d.name.trim()) return;
+          ZX.state.leads.push({ id: uid('l-'), name: d.name.trim(), stage: 'جديد', lastChannel: 'يدوي', lastAt: todayISO(), next: 'أول تواصل', nextAt: addDays(todayISO(), 1) });
+          commit('عميل محتمل جديد: ' + d.name.trim());
+        }
+      }, 'إضافة')
+    ));
+  }
+  return wrap;
+}
+
+/* ---------- settings ---------- */
+function SettingsView() {
+  var s = ZX.state;
+  var wrap = h('div');
+  if (!canManage()) { wrap.appendChild(h('div', { class: 'zx-empty' }, 'الإعدادات للمالك بس')); return wrap; }
+
+  wrap.appendChild(h('div', { class: 'zx-h2' }, 'إعدادات المقر'));
+  var comp = { name: s.name, tagline: s.tagline, officeName: s.officeName };
+  wrap.appendChild(h('div', { class: 'zx-card' },
+    field('اسم الشركة', input({ value: comp.name, oninput: function (e) { comp.name = e.target.value; } })),
+    field('الوصف المختصر', input({ value: comp.tagline, oninput: function (e) { comp.tagline = e.target.value; } })),
+    field('اسم المقر', input({ value: comp.officeName, oninput: function (e) { comp.officeName = e.target.value; } })),
+    field('لون الهوية', h('div', { class: 'zx-chips' }, ['#35e39b', '#4bb4ff', '#ffb020', '#ff7ad9', '#7c6cff'].map(function (c) {
+      return h('button', {
+        class: 'zx-chip' + (s.accent === c ? ' is-on' : ''), type: 'button', style: { borderColor: c },
+        onclick: function () { s.accent = c; commit(); }
+      }, h('span', { class: 'zx-dot', style: { background: c } }));
+    }))),
+    h('div', { class: 'zx-actions' },
+      h('button', {
+        class: 'zx-btn is-primary', type: 'button',
+        onclick: function () {
+          s.name = comp.name.trim() || 'ZERO';
+          s.tagline = comp.tagline.trim();
+          s.officeName = comp.officeName.trim() || 'المقر';
+          commit('اتعدّلت بيانات المقر');
+        }
+      }, 'حفظ')
+    )
+  ));
+
+  /* departments */
+  wrap.appendChild(h('div', { class: 'zx-h2', style: { marginTop: '14px' } }, 'الأقسام', h('span', { class: 'zx-sub' }, s.depts.length)));
+  var dl = h('div', { class: 'zx-list' });
+  s.depts.forEach(function (d) {
+    dl.appendChild(h('div', { class: 'zx-item is-static' },
+      h('span', { class: 'zx-dot', style: { background: d.color } }),
+      h('div', { class: 'zx-grow' }, h('div', { class: 'zx-strong' }, d.name), h('div', { class: 'zx-dim' }, deptPeople(d.id).length + ' شخص')),
+      h('button', {
+        class: 'zx-btn is-sm is-danger', type: 'button',
+        onclick: function () {
+          s.depts = s.depts.filter(function (x) { return x.id !== d.id; });
+          s.people.forEach(function (p) { p.deptIds = (p.deptIds || []).filter(function (x) { return x !== d.id; }); });
+          commit('اتحذف قسم: ' + d.name);
+        }
+      }, 'حذف')
+    ));
+  });
+  wrap.appendChild(dl);
+  var nd = { name: '' };
+  wrap.appendChild(h('div', { class: 'zx-card', style: { marginTop: '10px' } },
+    field('قسم جديد', input({ 'data-t': 'new-dept', placeholder: 'اسم القسم', oninput: function (e) { nd.name = e.target.value; } })),
+    h('button', {
+      class: 'zx-btn', type: 'button',
+      onclick: function () {
+        if (!nd.name.trim()) return;
+        var colors = ['#35e39b', '#4bb4ff', '#ffb020', '#ff7ad9', '#7c6cff'];
+        s.depts.push({ id: uid('dep-'), name: nd.name.trim(), color: colors[s.depts.length % colors.length] });
+        commit('قسم جديد: ' + nd.name.trim());
+      }
+    }, 'إضافة قسم')
+  ));
+
+  /* toggles */
+  wrap.appendChild(h('div', { class: 'zx-h2', style: { marginTop: '14px' } }, 'خيارات'));
+  wrap.appendChild(h('div', { class: 'zx-card' },
+    h('div', { class: 'zx-switch' },
+      h('div', null, h('div', { class: 'zx-strong' }, 'قسم العملاء المحتملين'), h('div', { class: 'zx-dim' }, 'اظهره بس لو شغلك فيه مبيعات')),
+      h('button', { class: 'zx-pill' + (s.settings.leads ? ' is-on' : ''), type: 'button', onclick: function () { s.settings.leads = !s.settings.leads; commit(); } }, s.settings.leads ? 'ظاهر' : 'مخفي')
+    )
+  ));
+
+  /* view as */
+  wrap.appendChild(h('div', { class: 'zx-h2', style: { marginTop: '14px' } }, 'الصلاحيات'));
+  wrap.appendChild(h('div', { class: 'zx-card' },
+    h('div', { class: 'zx-dim', style: { marginBottom: '8px' } }, 'شوف التطبيق زي ما العضو أو العميل هيشوفه. المالك بس بيشوف الإعدادات.'),
+    h('div', { class: 'zx-chips' }, [{ m: 'owner', l: 'المالك' }, { m: 'member', l: 'عضو' }, { m: 'client', l: 'عميل' }].map(function (o) {
+      return h('button', {
+        class: 'zx-chip' + (s.viewAs.mode === o.m ? ' is-on' : ''), type: 'button',
+        onclick: function () {
+          s.viewAs.mode = o.m;
+          s.viewAs.id = o.m === 'member' ? (s.people[1] ? s.people[1].id : s.people[0].id) : o.m === 'client' ? (projects()[0] || '') : '';
+          commit();
+        }
+      }, o.l);
+    })),
+    s.viewAs.mode === 'member' ? field('العضو', select({ onchange: function (e) { s.viewAs.id = e.target.value; commit(); } }, s.people.map(function (p) { return { value: p.id, label: p.name, selected: p.id === s.viewAs.id }; }))) : null,
+    s.viewAs.mode === 'client' ? field('المشروع', select({ onchange: function (e) { s.viewAs.id = e.target.value; commit(); } }, projects().map(function (p) { return { value: p, label: p, selected: p === s.viewAs.id }; }))) : null
+  ));
+
+  /* integrations */
+  wrap.appendChild(h('div', { class: 'zx-h2', style: { marginTop: '14px' } }, 'الربط'));
+  var ints = [
+    ['تقويم جوجل', 'المواعيد والاجتماعات'],
+    ['CRM', 'العملاء المحتملون'],
+    ['إدارة مهام', 'مزامنة المهام'],
+    ['ملفات', 'المخرجات والملفات'],
+    ['واتساب', 'رسائل العملاء'],
+    ['مساعد AI', 'تنفيذ مهام تلقائي']
+  ];
+  var il = h('div', { class: 'zx-list' });
+  ints.forEach(function (it) {
+    il.appendChild(h('div', { class: 'zx-item is-static' },
+      h('div', { class: 'zx-grow' }, h('div', { class: 'zx-strong' }, it[0]), h('div', { class: 'zx-dim' }, it[1])),
+      h('span', { class: 'zx-badge' }, 'غير متصل'),
+      h('button', { class: 'zx-btn is-sm', type: 'button', disabled: true, title: 'الربط بيتم من المحادثة' }, 'ربط')
+    ));
+  });
+  wrap.appendChild(il);
+  wrap.appendChild(h('div', { class: 'zx-dim', style: { marginTop: '6px' } },
+    'مفيش تكامل متصل دلوقتي، فمفيش حاجة بتتبعت أو بتتغير بره التطبيق. المساعد مش بينفّذ حاجة لوحده.'));
+
+  /* data */
+  wrap.appendChild(h('div', { class: 'zx-h2', style: { marginTop: '14px' } }, 'البيانات'));
+  var snapshot = snapshotLink();
+  wrap.appendChild(h('div', { class: 'zx-card' },
+    h('div', { class: 'zx-row' }, h('div', { class: 'zx-grow' }, h('div', { class: 'zx-strong' }, 'حالة الحفظ'), h('div', { class: 'zx-dim' }, store.label())),
+      h('span', { class: 'zx-badge ' + (store.mode === 'local' ? 'is-real' : 'is-late') }, store.mode === 'local' ? 'بيتحفظ' : 'مش بيتحفظ')),
+    h('div', { class: 'zx-dim', style: { margin: '10px 0 6px' } }, 'رابط فيه نسخة من بياناتك — افتحه على أي جهاز عشان تكمّل من نفس الحالة:'),
+    h('textarea', { class: 'zx-linkbox', readonly: true, rows: 3, 'data-t': 'snapshot', value: snapshot }),
+    h('div', { class: 'zx-actions' },
+      h('button', { class: 'zx-btn is-sm', type: 'button', onclick: function (ev) { copyText(snapshot, ev.target); } }, 'نسخ الرابط'),
+      h('button', {
+        class: 'zx-btn is-sm is-danger', type: 'button',
+        onclick: function () {
+          var demo = ZX.state.people.filter(function (p) { return p.demo; }).map(function (p) { return p.id; });
+          ZX.state.people = ZX.state.people.filter(function (p) { return !p.demo; });
+          ZX.state.tasks = ZX.state.tasks.filter(function (t) { return !t.demo; });
+          ZX.state.leads = ZX.state.leads.filter(function (l) { return !l.demo; });
+          commit('اتمسحت البيانات التجريبية');
+        }
+      }, 'امسح البيانات التجريبية'),
+      h('button', {
+        class: 'zx-btn is-sm', type: 'button',
+        onclick: function () { ZX.state = seedState(); commit('رجعت البيانات التجريبية'); go('#/office'); }
+      }, 'رجّع البيانات التجريبية')
+    )
+  ));
+  return wrap;
+}
+
+function snapshotLink() {
+  try {
+    var json = JSON.stringify(ZX.state);
+    var b64 = btoa(unescape(encodeURIComponent(json)));
+    var base = location.href.split('#')[0];
+    return base + '#state=' + b64;
+  } catch (e) { return 'مش متاح'; }
+}
+
+function copyText(text, btn) {
+  var done = function () { if (btn) { btn.textContent = 'اتنسخ ✓'; setTimeout(function () { btn.textContent = 'نسخ الرابط'; }, 1600); } };
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+      return;
+    }
+  } catch (e) {}
+  fallback();
+  function fallback() {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) { ZX.banner = 'النسخ مش متاح — حدّد النص وانسخه يدوي.'; render(); }
+    document.body.removeChild(ta);
+  }
+}
+
+
+'use strict';
+
+/* ==========================================================================
+   ZERO virtual office — boot
+   ========================================================================== */
+
+function b64encodeUtf8(str) {
+  var bytes = new TextEncoder().encode(str);
+  var bin = '';
+  for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin);
+}
+function b64decodeUtf8(b64) {
+  var bin = atob(b64);
+  var bytes = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+
+function readHashState() {
+  var m = /[#&]state=([^&]+)/.exec(location.hash || '');
+  if (!m) return null;
+  try { return JSON.parse(b64decodeUtf8(decodeURIComponent(m[1]))); } catch (e) { return null; }
+}
+
+function mount(root, opts) {
+  opts = opts || {};
+  store.init(opts.host || null);
+
+  var fromHash = readHashState();
+  var loaded = fromHash || store.read();
+  ZX.state = normalize(loaded || seedState());
+  ZX.root = root;
+
+  root.className = 'zx-app';
+  root.setAttribute('dir', 'rtl');
+  root.setAttribute('lang', 'ar');
+  root.style.setProperty('--zx-accent', ZX.state.accent || '#35e39b');
+  root.style.setProperty('--zx-accent2', '#7c6cff');
+
+  if (fromHash) {
+    ZX.banner = 'اتحمّلت نسخة من الرابط. راجع البيانات واحفظها لو عايزها تفضل.';
+    try { history.replaceState(null, '', location.pathname + location.search + '#/office'); } catch (e) {}
+  }
+
+  if (!location.hash) { try { location.hash = '#/office'; } catch (e) {} }
+  window.addEventListener('hashchange', function () {
+    ZX.draft = null;
+    render();
+  });
+
+  render();
+  if (!loaded) store.write(ZX.state);
+
+  /* a host that supplies storage may become ready after the first paint */
+  if (opts.host && opts.host.ready === false) {
+    var tries = 0;
+    var timer = setInterval(function () {
+      tries++;
+      if (opts.host.ready) {
+        clearInterval(timer);
+        var raw = opts.host.get();
+        if (raw) {
+          try {
+            var parsed = JSON.parse(raw);
+            if (parsed && parsed.people) {
+              ZX.state = normalize(parsed);
+              render();
+            } else {
+              store.write(ZX.state);
+            }
+          } catch (e) {}
+        } else {
+          store.write(ZX.state);
+        }
+      } else if (tries > 40) clearInterval(timer);
+    }, 250);
+  }
+  return { render: render, state: function () { return ZX.state; } };
+}
+
+
+mount(document.getElementById('root'));
+</script>
+</body>
+</html>
